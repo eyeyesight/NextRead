@@ -1,47 +1,80 @@
-# NextRead 線上試用版
+# NextRead：網頁版與 GROBID 本機版
 
-線上入口為 `online.py`；本機入口仍為 `app.py`。兩者共用分析與排序程式。
+同一個 repository 維護兩個入口。一般使用開啟 [GitHub Pages 網頁版](https://eyeyesight.github.io/NextRead/)；需要較完整的 PDF 參考文獻抽取時，使用 [GROBID 本機版安裝指引](../README.md#grobid-local)。
 
-## 從 GitHub 部署到 Streamlit Community Cloud
+| 項目 | 網頁版（`web/`） | 本機版（`app.py`） |
+| --- | --- | --- |
+| 介面 | React，瀏覽器直接使用 | Streamlit，本機啟動 |
+| 部署 | GitHub Pages 靜態檔案 | Python 環境；GROBID 另用 Docker |
+| 登入 | 無 | 無 |
+| API Key | 使用者自行輸入，只留在頁面記憶體 | 使用者設定本機 `.env` |
+| DOI／標題 | Crossref；歧義時要求 DOI | Crossref |
+| PDF | PDF.js，基本編號式參考文獻解析 | 基本文字解析或 GROBID |
+| GROBID | 無；提供本機版連結 | Docker 容器或自訂 GROBID URL |
+| API 快取 | 單次分析記憶體，不跨使用者或重新整理保存 | SQLite，有有效期限 |
+| SJR | 可選擇自己的官方 CSV，在瀏覽器比對 | 管理本機 CSV |
+| 匯出 | CSV、JSON 完整清單 | CSV、JSON |
+| 語言 | 繁體中文介面 | 繁體中文／英文 |
 
-1. 登入 <https://share.streamlit.io/>，授權存取 `eyeyesight/NextRead`。
-2. 建立 app，選擇此 repository，以及含有線上版程式的 branch。
-3. Main file path 填入 `online.py`，Python 選擇 **3.11**。
-4. 如有 API Key，在 Advanced settings → Secrets 填入 `.streamlit/secrets.toml.example` 的欄位與自己的值。不填也可啟動，但外部服務的額度與授權可能限制分析。
-5. 按 Deploy，等 app 啟動後，確認 DOI／標題查詢與 CSV／JSON 匯出。公開分享前，在平台確認 app 的存取權限。
+## 網頁版資料處理
 
-GitHub 保存原始碼；Streamlit 執行 Python 後端。GitHub Pages 無法直接執行此 app。推送到部署所選的 branch 後，平台會更新 app。
+- 不需要 Streamlit Community Cloud 帳號，也沒有分析後端、代理伺服器或跨使用者共用 Key。
+- OpenAlex 與 Semantic Scholar Key 由使用者輸入。預設可以嘗試公開額度，但不保證服務成功或資料完整。Key 只用於該使用者的請求。
+- Key 不寫入 GitHub、建置環境變數、網址、Cookie、localStorage、sessionStorage、IndexedDB、匯出檔或程式日誌；重新整理會清除。瀏覽器與其外掛仍能看到使用者自己輸入的內容。
+- OpenAlex 使用 `Authorization: Bearer`，Semantic Scholar 使用 `x-api-key`。兩者只傳至各自固定的 API 網域；不接受自訂 API URL，不跟隨 API 轉址。Crossref 請求不帶這些 Key。
+- PDF 與 SJR CSV 在瀏覽器處理，不上傳。DOI、標題、抽出的書目資訊會傳給已啟用的資料服務；Crossref 原始論文查詢不受逐筆辨識選項控制。
+- 結果與 API 回應僅在記憶體中。使用者可先下載結果，重新整理會清除 Key、檔案選擇與結果。
+- 沒有分析追蹤或第三方 CDN 腳本。正式建置加入雜湊 CSP 與腳本完整性檢查；API 外連限於三個服務網域。GitHub Pages 無法由此 repo 自訂 HTTP 回應標頭，因此無法提供需要回應標頭的 `frame-ancestors` 等政策；目前未啟用 Trusted Types，以保留 PDF.js Worker 相容性。
 
-## 線上版行為
+## 功能範圍與差異
 
-- 保留 DOI／標題查詢、基本 PDF 解析、資料服務選擇、排序與匯出。
-- 不提供 GROBID、本機 Docker 檢查、訪客更新 SJR、訪客略過快取。
-- PDF 最多 20 MB、150 頁；拒絕加密、空白或無效 PDF。基本解析器不支援所有參考文獻格式，也不提供 OCR。
-- 每份清單最多 300 筆參考文獻。超過時顯示提示，不截斷清單後產生可能誤導的排序。
-- 每個伺服器程序同時只允許一份分析；忙碌時請稍後重試。同一瀏覽器工作階段的分析開始時間至少相隔 30 秒。這是試用版的負載限制，不是跨程序排程或防濫用機制。
-- 外部 HTTP 請求沿用現有逾時與重試機制；尚無整份分析的強制取消或總執行時間上限。適合小規模試用；大量公開流量須另設工作佇列與服務層額度控制。
-- 結果保存在各使用者的 Streamlit session；API 回應快取由伺服器共用，不會將其他人的結果列在介面上。
-- PDF 會上傳到伺服器。分析所建立的磁碟暫存檔在成功或失敗後刪除；Streamlit 上傳元件會在 session 中保留檔案。請用元件的移除按鈕清除不再需要的 PDF。
-- 查詢書目內容會送至啟用的外部服務。API 回應可寫入 SQLite；伺服器日誌可能記錄原始論文 DOI／標題及錯誤。
+網頁版上限為 20 MB／150 頁 PDF，以及每次 300 筆參考文獻。提供進度與取消。PDF.js 只在使用 PDF 時載入；不提供 OCR。基本解析需要能辨識的英文 References 類標題與至少 10 筆連續編號參考文獻；雙欄、特殊排版與非編號清單可能失敗，應改用 GROBID。
 
-## 設定、資料與維運
+原始論文 PDF 的 DOI 候選須經 Crossref 標題核對。網頁版的 PDF 標題核對採較保守的標準化文字包含比對，可能拒絕本機版模糊比對可接受的文件。未確認 PDF 身分時，不會把其文獻與另一篇論文混在一起。Crossref 清單與 PDF DOI 比對只是局部線索，不代表清單完整一致。
 
-`online.py` 強制啟用 `NEXTREAD_HOSTED=1`，避免部署時忘記關閉管理功能。若自行架設，也可設定此環境變數後執行 `app.py`。
+六個閱讀計分維度、權重、缺值處理與 Local PageRank 對齊 Python 版；`scripts/generate_web_fixtures.py` 由 Python 產生固定回歸資料，網頁測試核對數值與排序。這證明計分一致，**不代表不同 PDF 引擎及查詢方式會取得完全相同的輸入資料**。
 
-`NEXTREAD_CACHE_PATH` 可指定快取路徑，預設 `data/cache.db`。Community Cloud 的本機檔案不可作為永久儲存保證；重建後快取遺失只會增加後續 API 查詢，不會影響程式啟動。多副本部署須改用共用資料庫及跨程序工作限制。
+Semantic Scholar 網頁版使用逐筆 GET，避免批次 POST 的瀏覽器 CORS 限制。原始論文以已核對的 DOI 查詢；缺少 DOI 時不做本機版的作者／標題候選比對。缺少原始論文向量或引用邊時，相關維度排除計分；保留其他服務已取得資料。401／403／持續 429 或連線失敗會停止該服務本次後續查詢，避免反覆消耗額度。
 
-SJR CSV 不隨 GitHub 發布。預設線上版缺少 SJR 時會排除相關分數並說明。若需提供，由管理者在有適當使用權限的部署環境供應檔案，再以 `SJR_DATA_PATH` 指定路徑；不要把私人或未確認可公開散布的資料直接提交到公開 repo。
+## 開發與測試
 
-API Key 僅設定在平台 Secrets，不提交 `.env` 或 `.streamlit/secrets.toml`。在 repo 建立連線並不代表已自動轉移本機 Key。
-
-## 本機驗證線上介面
+需要 Node.js 22.13 以上（建議 24）；網站使用者不需要 Node.js。
 
 ```powershell
-.\.venv\Scripts\streamlit.exe run online.py
+cd web
+npm ci
+npm run dev
 ```
+
+預覽正式建置：
+
+```powershell
+npm test
+npm run build
+npm run preview
+```
+
+建置路徑為 `/NextRead/`。若 fork 到其他名稱的 repository，須同步修改 `web/vite.config.js`、`web/scripts/secure-build.mjs` 的 base 路徑及介面中的 repository 連結。
+
+在 repository 根目錄執行 Python 驗證：
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m scripts.generate_web_fixtures --check
 ```
 
-平台文件：[部署 app](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)、[Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)。
+計分規則改動時，先執行 `python -m scripts.generate_web_fixtures` 更新基準，再調整 JS 實作並核對差異；不要只為了讓測試通過而更改預期結果。
+
+## GitHub Pages 發布
+
+1. Repository → Settings → Pages → Source 選 **GitHub Actions**。
+2. `.github/workflows/pages.yml` 在 PR 執行測試與建置，只有 main 推送或手動執行才發布。
+3. 工作流程先執行 Python 測試、計分基準檢查、網頁測試與正式建置，再發布 **僅 `web/dist/`**。
+4. 部署不需要任何學術 API Key 或 GitHub repository secret。請勿將本機 `.env`、PDF、SJR CSV、資料庫或 `local-only/` 加入 artifact。
+5. 發布後，以實際網站核對搜尋、取消、PDF、Key 清除與匯出。API 的 CORS／額度可能改變，應保留清楚的失敗提示。
+
+## 查證紀錄
+
+2026-12-09 以無私人 Key 請求檢查：Crossref 與 OpenAlex GET 回應允許跨來源；Semantic Scholar paper GET 預檢允許 `x-api-key`，batch 預檢只列出 GET／OPTIONS，因此網頁版不用 batch POST。這是當次服務回應，不是永久保證。
+
+參考：[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)、[OpenAlex 認證與使用者自備 Key](https://help.openalex.org/api/authentication/)、[Semantic Scholar API](https://api.semanticscholar.org/api-docs/)、[PDF.js](https://mozilla.github.io/pdf.js/)。

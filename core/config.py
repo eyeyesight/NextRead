@@ -21,7 +21,6 @@ DEFAULT_WEIGHTS = {
 
 @dataclass
 class Settings:
-    hosted: bool = False
     grobid_url: str = "http://localhost:8070"
     crossref_mailto: str = ""
     openalex_api_key: str = ""
@@ -44,14 +43,12 @@ def load_settings(path: str | Path = "config/settings.yaml") -> Settings:
     if sum(ranking.values()) <= 0:
         raise ValueError("Ranking weights must contain at least one positive value")
     return Settings(
-        hosted=os.getenv("NEXTREAD_HOSTED", "").lower() in {"1", "true", "yes"},
         grobid_url=os.getenv("GROBID_URL", "http://localhost:8070").rstrip("/"),
         crossref_mailto=os.getenv("CROSSREF_MAILTO", ""),
         openalex_api_key=os.getenv("OPENALEX_API_KEY", "").strip(),
         semantic_scholar_api_key=os.getenv("SEMANTIC_SCHOLAR_API_KEY", "").strip(),
         sjr_data_path=Path(os.getenv("SJR_DATA_PATH", "data/sjr/scimagojr 2024.csv")),
         cache_enabled=bool(cache.get("enabled", True)),
-        cache_path=Path(os.getenv("NEXTREAD_CACHE_PATH", "data/cache.db")),
         cache_ttl_days=int(cache.get("ttl_days", 30)),
         ranking_weights={key: float(value) for key, value in ranking.items()},
     )
