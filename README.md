@@ -2,6 +2,8 @@
 
 **[操作 Demo](DEMO.md)** · **[安裝與啟動](#windows-安裝與啟動)** · **[計分方式](#scoring-methodology)**
 
+**線上版部署：** 使用 `online.py` 將本專案部署到 Streamlit Community Cloud，訪客只需瀏覽器。線上版提供免 GROBID 的分析流程；設定方式、上傳限制與資料處理說明見 [線上版部署指南](docs/online-deployment.md)。本機版仍以 `app.py` 啟動。
+
 NextRead 是在本機執行的 Streamlit 工具。輸入論文 DOI 或標題後，它會從 Crossref 取得出版者提交的參考文獻清單，補上學術指標，並建議閱讀順序。也可以上傳 PDF，抽取參考文獻或局部比對清單。**Docker 不是必備**：不安裝也能取得閱讀建議；若希望從 PDF 盡量擷取完整清單，建議使用透過 Docker 執行的 GROBID。自動抽取的結果仍須與原文核對。
 
 Reading Priority 回答一個具體問題：

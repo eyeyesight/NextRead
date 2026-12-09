@@ -7,6 +7,7 @@ from pathlib import Path
 import requests
 
 from core.config import Settings
+from core.hosting import HostingLimitError, MAX_REFERENCES
 from core.models import AnalysisResult, SeedPaper
 from core.security import redact_text
 from core.ranking import rank_papers
@@ -57,6 +58,8 @@ class AnalysisPipeline:
         progress: Progress | None = None,
         language: str = "zh-TW",
     ) -> AnalysisResult:
+        if self.settings.hosted:
+            raise HostingLimitError("線上版不提供 GROBID。 / GROBID is unavailable online.")
         update = progress or (lambda _step, _message: None)
         update(1, "正在用 GROBID 解析 PDF" if language == "zh-TW" else "Parsing PDF with GROBID")
         seed, papers = self.grobid.process_pdf(pdf_path)
@@ -72,6 +75,8 @@ class AnalysisPipeline:
         language: str = "zh-TW",
         use_grobid: bool = False,
     ) -> AnalysisResult:
+        if self.settings.hosted and use_grobid:
+            raise HostingLimitError("線上版不提供 GROBID。 / GROBID is unavailable online.")
         update = progress or (lambda _step, _message: None)
         if use_grobid and pdf_path is None:
             raise ValueError("使用 GROBID 解析時，請先上傳 PDF；只有 DOI 或標題無法進行 PDF 解析。")
@@ -235,6 +240,11 @@ class AnalysisPipeline:
         language,
         reference_source,
     ) -> AnalysisResult:
+        if self.settings.hosted and len(papers) > MAX_REFERENCES:
+            raise HostingLimitError(
+                f"線上版每次最多分析 {MAX_REFERENCES} 筆參考文獻；請改用本機版處理此清單。 / "
+                f"The online limit is {MAX_REFERENCES} references. Use the local app for this list."
+            )
         update = progress or (lambda _step, _message: None)
         def message(zh_tw: str, en: str) -> str:
             return zh_tw if language == "zh-TW" else en

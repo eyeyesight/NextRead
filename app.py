@@ -4,7 +4,10 @@ import base64
 import hashlib
 import json
 import logging
+import os
+from contextlib import nullcontext
 import tempfile
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -13,6 +16,7 @@ import pandas as pd
 import streamlit as st
 
 from core.config import load_settings
+from core.hosting import HostingLimitError, MAX_PDF_MB, analysis_slot, validate_pdf
 from core.models import AnalysisResult, ReferencePaper
 from core.pipeline import AnalysisPipeline
 from core.security import RedactingFormatter, redact_text
@@ -34,10 +38,14 @@ def paper_value(paper: object, field: str):
 APP_DIR = Path(__file__).resolve().parent
 CRITERIA_GUIDE_PATH = APP_DIR / "criteria_intro.md"
 
-Path("logs").mkdir(exist_ok=True)
-log_handler = logging.FileHandler("logs/app.log", encoding="utf-8")
-log_handler.setFormatter(RedactingFormatter("%(levelname)s:%(name)s:%(message)s"))
-logging.basicConfig(level=logging.INFO, handlers=[log_handler])
+if not logging.getLogger().handlers:
+    if os.getenv("NEXTREAD_HOSTED", "").lower() in {"1", "true", "yes"}:
+        log_handler = logging.StreamHandler()
+    else:
+        Path("logs").mkdir(exist_ok=True)
+        log_handler = logging.FileHandler("logs/app.log", encoding="utf-8")
+    log_handler.setFormatter(RedactingFormatter("%(levelname)s:%(name)s:%(message)s"))
+    logging.basicConfig(level=logging.INFO, handlers=[log_handler])
 st.set_page_config(
     page_title="NextRead",
     page_icon=str(APP_DIR / "assets" / "nextread-icon.png"),
@@ -540,106 +548,118 @@ st.info(t(
 ))
 if pipeline.sjr.available:
     st.success(t(
-        f"目前使用 SJR {pipeline.sjr.year or '年份未知'} 資料。如要更新，請到「進階設定 → 手動更新 SJR 資料」。",
-        f"Currently using SJR {pipeline.sjr.year or 'year unknown'} data. To update it, use Advanced settings → Manually update SJR data.",
+        f"目前使用 SJR {pipeline.sjr.year or '年份未知'} 資料。" + ("" if settings.hosted else "如要更新，請到「進階設定 → 手動更新 SJR 資料」。"),
+        f"Currently using SJR {pipeline.sjr.year or 'year unknown'} data." + ("" if settings.hosted else " To update it, use Advanced settings → Manually update SJR data."),
     ))
 else:
-    st.warning(t("尚未安裝 SJR 資料。請到「進階設定 → 手動更新 SJR 資料」，依照畫面上的步驟安裝。", "SJR data is not installed. Open Advanced settings and follow the three steps under Manually update SJR data."))
+    st.warning(t(
+        "此網站尚未提供 SJR 資料，相關指標不計分。" if settings.hosted else "尚未安裝 SJR 資料。請到「進階設定 → 手動更新 SJR 資料」，依照畫面上的步驟安裝。",
+        "SJR data is unavailable on this site; those metrics are excluded." if settings.hosted else "SJR data is not installed. Open Advanced settings and follow the three steps under Manually update SJR data.",
+    ))
 update_message = st.session_state.pop("sjr_update_message", None)
 if update_message:
     st.success(update_message)
 
-identifier = st.text_input(t("原始論文 DOI 或標題", "Source paper DOI or title"), placeholder="10.1234/example or paper title")
-uploaded = st.file_uploader(t("選擇 PDF（選填）", "Select PDF (optional)"), type=["pdf"])
+identifier = st.text_input(t("原始論文 DOI 或標題", "Source paper DOI or title"), placeholder="10.1234/example or paper title", max_chars=1000)
+uploaded = st.file_uploader(t("選擇 PDF（選填）", "Select PDF (optional)"), type=["pdf"], max_upload_size=MAX_PDF_MB if settings.hosted else None)
+if settings.hosted:
+    st.caption(t(
+        "線上試用版：PDF 上限 20 MB、150 頁，每次最多 300 筆參考文獻，同時處理一份分析。PDF 會傳至伺服器；分析暫存檔在本次處理結束後刪除。查詢內容會傳給已啟用的資料服務，API 回應會快取。",
+        "Online preview: PDFs up to 20 MB / 150 pages, 300 references per analysis, one analysis at a time. PDFs are uploaded to the server; analysis temporary files are deleted after processing. Queries are sent to enabled data services and API responses are cached.",
+    ))
 if uploaded:
     st.caption(f"{uploaded.name} · {uploaded.size / 1024 / 1024:.2f} MB")
 grobid_status_note = None
 with st.expander(t("進階設定", "Advanced settings")):
-    use_grobid = st.checkbox(t("使用 GROBID 解析 PDF", "Use GROBID to parse PDF"), value=False)
-    st.caption(t(
-        "不裝 Docker 也能取得閱讀建議，若想從 PDF 盡量擷取完整的參考文獻，建議使用 GROBID 並將抽取結果與原文核對。",
-        "GROBID is optional: fast recommendations work without Docker. For the most complete PDF-derived reference list, we recommend GROBID. Verify extracted references against the paper.",
-    ))
-    if use_grobid:
-        if not uploaded:
-            st.warning(t("已選用 GROBID，請先上傳 PDF。只輸入 DOI 或標題無法使用 GROBID 解析。", "GROBID requires a PDF upload. A DOI or title alone cannot be parsed with GROBID."))
-        st.caption(t("請先開啟 Docker Desktop，再到專案資料夾執行 `docker compose up -d grobid`。NextRead 只檢查服務是否就緒，不會自動啟動。", "Start Docker Desktop yourself, then run `docker compose up -d grobid` in the project folder. NextRead checks the service but does not start it."))
-        if not st.session_state.get("grobid_check_done"):
-            st.session_state["grobid_check_done"] = True
-            rechecking = st.session_state.pop("grobid_recheck_requested", False)
-            try:
-                if rechecking:
-                    with st.status(t("正在重新檢查 GROBID…", "Rechecking GROBID…"), expanded=True) as status:
-                        progress_line = status.empty()
-                        def report_retry(attempt: int) -> None:
-                            progress_line.write(t(
-                                f"容器已啟動，API 尚未回應。稍後重試（{attempt}/5）。",
-                                f"Container is running; waiting for its API before retrying ({attempt}/5).",
-                            ))
-                        try:
-                            check_grobid_ready(pipeline.grobid, APP_DIR, api_attempts=6, on_retry=report_retry)
-                        except GrobidUnavailableError:
-                            status.update(label=t("本次檢查完成：GROBID 仍未就緒", "Check complete: GROBID is not ready"), state="error")
-                            raise
-                        status.update(label=t("本次檢查完成：GROBID 已就緒", "Check complete: GROBID is ready"), state="complete", expanded=False)
-                else:
-                    with st.spinner(t("正在檢查 Docker 與 GROBID…", "Checking Docker and GROBID…")):
-                        check_grobid_ready(pipeline.grobid, APP_DIR)
-                st.session_state.pop("grobid_check_error", None)
-            except GrobidUnavailableError as exc:
-                st.session_state["grobid_check_error"] = str(exc)
-        grobid_status_note = st.empty()
-        if error := st.session_state.get("grobid_check_error"):
-            grobid_status_note.warning(t(f"GROBID 尚未就緒：{error}", f"GROBID is not ready: {error}"))
+    use_grobid = False
+    if not settings.hosted:
+        use_grobid = st.checkbox(t("使用 GROBID 解析 PDF", "Use GROBID to parse PDF"), value=False)
+        st.caption(t(
+            "不裝 Docker 也能取得閱讀建議，若想從 PDF 盡量擷取完整的參考文獻，建議使用 GROBID 並將抽取結果與原文核對。",
+            "GROBID is optional: fast recommendations work without Docker. For the most complete PDF-derived reference list, we recommend GROBID. Verify extracted references against the paper.",
+        ))
+        if use_grobid:
+            if not uploaded:
+                st.warning(t("已選用 GROBID，請先上傳 PDF。只輸入 DOI 或標題無法使用 GROBID 解析。", "GROBID requires a PDF upload. A DOI or title alone cannot be parsed with GROBID."))
+            st.caption(t("請先開啟 Docker Desktop，再到專案資料夾執行 `docker compose up -d grobid`。NextRead 只檢查服務是否就緒，不會自動啟動。", "Start Docker Desktop yourself, then run `docker compose up -d grobid` in the project folder. NextRead checks the service but does not start it."))
+            if not st.session_state.get("grobid_check_done"):
+                st.session_state["grobid_check_done"] = True
+                rechecking = st.session_state.pop("grobid_recheck_requested", False)
+                try:
+                    if rechecking:
+                        with st.status(t("正在重新檢查 GROBID…", "Rechecking GROBID…"), expanded=True) as status:
+                            progress_line = status.empty()
+                            def report_retry(attempt: int) -> None:
+                                progress_line.write(t(
+                                    f"容器已啟動，API 尚未回應。稍後重試（{attempt}/5）。",
+                                    f"Container is running; waiting for its API before retrying ({attempt}/5).",
+                                ))
+                            try:
+                                check_grobid_ready(pipeline.grobid, APP_DIR, api_attempts=6, on_retry=report_retry)
+                            except GrobidUnavailableError:
+                                status.update(label=t("本次檢查完成：GROBID 仍未就緒", "Check complete: GROBID is not ready"), state="error")
+                                raise
+                            status.update(label=t("本次檢查完成：GROBID 已就緒", "Check complete: GROBID is ready"), state="complete", expanded=False)
+                    else:
+                        with st.spinner(t("正在檢查 Docker 與 GROBID…", "Checking Docker and GROBID…")):
+                            check_grobid_ready(pipeline.grobid, APP_DIR)
+                    st.session_state.pop("grobid_check_error", None)
+                except GrobidUnavailableError as exc:
+                    st.session_state["grobid_check_error"] = str(exc)
+            grobid_status_note = st.empty()
+            if error := st.session_state.get("grobid_check_error"):
+                grobid_status_note.warning(t(f"GROBID 尚未就緒：{error}", f"GROBID is not ready: {error}"))
+            else:
+                grobid_status_note.success(t("Docker 與 GROBID 已就緒。", "Docker and GROBID are ready."))
+            st.button(t("重新檢查 GROBID", "Recheck GROBID"), on_click=request_grobid_recheck)
         else:
-            grobid_status_note.success(t("Docker 與 GROBID 已就緒。", "Docker and GROBID are ready."))
-        st.button(t("重新檢查 GROBID", "Recheck GROBID"), on_click=request_grobid_recheck)
-    else:
-        st.session_state.pop("grobid_check_done", None)
-        st.session_state.pop("grobid_check_error", None)
-        st.session_state.pop("grobid_recheck_requested", None)
+            st.session_state.pop("grobid_check_done", None)
+            st.session_state.pop("grobid_check_error", None)
+            st.session_state.pop("grobid_recheck_requested", None)
     crossref = st.checkbox(t("Crossref 逐筆書目辨識", "Crossref per-reference lookup"), value=True)
     st.caption(t("輸入 DOI 或標題時，Crossref 都會查找論文及出版者提交的參考文獻，而這個選項只決定是否繼續逐筆查詢。", "The DOI/title entry always uses Crossref for the source paper and publisher-deposited list; this option controls subsequent per-reference lookup only."))
     openalex = st.checkbox("OpenAlex", value=True)
     semantic_scholar = st.checkbox("Semantic Scholar", value=True)
-    force_refresh = st.checkbox(t("重新查詢外部 API（不使用快取）", "Re-query external APIs (skip cache)"))
-    st.caption(t(
-        "勾選後，這次分析會略過快取，向已啟用的 Crossref、OpenAlex 和 Semantic Scholar 重新查詢並更新快取，因此可能較慢，也會消耗 API 額度。",
-        "Normally, cached API responses speed up analysis. This option skips existing Crossref, OpenAlex, and Semantic Scholar cache entries for this run, re-queries enabled services, and updates the cache. It may be slower and use API quota.",
-    ))
-    st.divider()
-    st.markdown(f"### {t('手動更新 SJR 資料', 'Manually update SJR data')}")
-    current_sjr = t(
-        f"目前版本：**{pipeline.sjr.year or '年份未知'}**（{len(pipeline.sjr.by_title):,} 筆期刊）" if pipeline.sjr.available else "目前狀態：**尚未安裝**",
-        f"Current version: **{pipeline.sjr.year or 'year unknown'}** ({len(pipeline.sjr.by_title):,} journals)" if pipeline.sjr.available else "Current status: **Not installed**",
-    )
-    st.markdown(current_sjr)
-    st.markdown(t(
-        "1. 到 [SCImago 官方網站](https://www.scimagojr.com/journalrank.php) 查看並下載最新年度的 CSV。\n"
-        "2. 在下方選擇下載的 CSV。\n"
-        "3. 按「驗證並更新」。通過格式檢查後，系統才會取代目前的資料。",
-        "1. Check the [official SCImago website](https://www.scimagojr.com/journalrank.php) once a year and download the latest CSV.\n"
-        "2. Select the downloaded CSV below.\n"
-        "3. Choose Validate and update. The current version is replaced only after validation succeeds.",
-    ))
-    sjr_upload = st.file_uploader(t("選擇新版 SCImago CSV", "Select a newer SCImago CSV"), type=["csv"], key="sjr_update_file")
-    if sjr_upload and st.button(t("驗證並更新 SJR 資料", "Validate and update SJR data"), type="secondary"):
-        settings.sjr_data_path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=settings.sjr_data_path.parent, suffix=".csv", delete=False) as pending:
-            pending.write(sjr_upload.getvalue())
-            pending_path = Path(pending.name)
-        candidate = pipeline.sjr.__class__(pending_path)
-        if candidate.available and candidate.year:
-            pending_path.replace(settings.sjr_data_path)
-            pipeline.sjr = pipeline.sjr.__class__(settings.sjr_data_path)
-            st.session_state["sjr_update_message"] = t(
-                f"SJR 資料已更新為 {pipeline.sjr.year}，共載入 {len(pipeline.sjr.by_title):,} 筆期刊。",
-                f"SJR data updated to {pipeline.sjr.year}; {len(pipeline.sjr.by_title):,} journals loaded.",
-            )
-            st.rerun()
-        else:
-            pending_path.unlink(missing_ok=True)
-            st.error(t("更新失敗：檔案未通過格式或年份檢查；原有的 SJR 資料不受影響。", "Update failed: the file did not pass format or year validation. Existing SJR data was not replaced."))
+    force_refresh = False
+    if not settings.hosted:
+        force_refresh = st.checkbox(t("重新查詢外部 API（不使用快取）", "Re-query external APIs (skip cache)"))
+        st.caption(t(
+            "勾選後，這次分析會略過快取，向已啟用的 Crossref、OpenAlex 和 Semantic Scholar 重新查詢並更新快取，因此可能較慢，也會消耗 API 額度。",
+            "Normally, cached API responses speed up analysis. This option skips existing Crossref, OpenAlex, and Semantic Scholar cache entries for this run, re-queries enabled services, and updates the cache. It may be slower and use API quota.",
+        ))
+        st.divider()
+        st.markdown(f"### {t('手動更新 SJR 資料', 'Manually update SJR data')}")
+        current_sjr = t(
+            f"目前版本：**{pipeline.sjr.year or '年份未知'}**（{len(pipeline.sjr.by_title):,} 筆期刊）" if pipeline.sjr.available else "目前狀態：**尚未安裝**",
+            f"Current version: **{pipeline.sjr.year or 'year unknown'}** ({len(pipeline.sjr.by_title):,} journals)" if pipeline.sjr.available else "Current status: **Not installed**",
+        )
+        st.markdown(current_sjr)
+        st.markdown(t(
+            "1. 到 [SCImago 官方網站](https://www.scimagojr.com/journalrank.php) 查看並下載最新年度的 CSV。\n"
+            "2. 在下方選擇下載的 CSV。\n"
+            "3. 按「驗證並更新」。通過格式檢查後，系統才會取代目前的資料。",
+            "1. Check the [official SCImago website](https://www.scimagojr.com/journalrank.php) once a year and download the latest CSV.\n"
+            "2. Select the downloaded CSV below.\n"
+            "3. Choose Validate and update. The current version is replaced only after validation succeeds.",
+        ))
+        sjr_upload = st.file_uploader(t("選擇新版 SCImago CSV", "Select a newer SCImago CSV"), type=["csv"], key="sjr_update_file")
+        if sjr_upload and st.button(t("驗證並更新 SJR 資料", "Validate and update SJR data"), type="secondary"):
+            settings.sjr_data_path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=settings.sjr_data_path.parent, suffix=".csv", delete=False) as pending:
+                pending.write(sjr_upload.getvalue())
+                pending_path = Path(pending.name)
+            candidate = pipeline.sjr.__class__(pending_path)
+            if candidate.available and candidate.year:
+                pending_path.replace(settings.sjr_data_path)
+                pipeline.sjr = pipeline.sjr.__class__(settings.sjr_data_path)
+                st.session_state["sjr_update_message"] = t(
+                    f"SJR 資料已更新為 {pipeline.sjr.year}，共載入 {len(pipeline.sjr.by_title):,} 筆期刊。",
+                    f"SJR data updated to {pipeline.sjr.year}; {len(pipeline.sjr.by_title):,} journals loaded.",
+                )
+                st.rerun()
+            else:
+                pending_path.unlink(missing_ok=True)
+                st.error(t("更新失敗：檔案未通過格式或年份檢查；原有的 SJR 資料不受影響。", "Update failed: the file did not pass format or year validation. Existing SJR data was not replaced."))
 
 st.subheader(t("服務狀態", "Service status"))
 cols = st.columns(6)
@@ -672,6 +692,12 @@ if st.session_state.get("analysis_inputs_changed"):
     ))
 
 if st.button(t("開始分析", "Start analysis"), type="primary", disabled=not (identifier.strip() or uploaded) or (use_grobid and not uploaded)):
+    if settings.hosted:
+        elapsed = time.monotonic() - st.session_state.get("last_analysis_at", float("-inf"))
+        if elapsed < 30:
+            st.warning(t("請等待 30 秒後再開始下一次分析。", "Please wait 30 seconds between analyses."))
+            st.stop()
+        st.session_state["last_analysis_at"] = time.monotonic()
     analysis_id = uuid4().hex[:12]
     logging.info(
         "Analysis request %s: parser=%s identifier_present=%s pdf_present=%s",
@@ -685,20 +711,24 @@ if st.button(t("開始分析", "Start analysis"), type="primary", disabled=not (
         bar.progress(step / 7); text.write(f"{step}. {message}")
     path = None
     try:
-        if use_grobid and uploaded:
-            with st.spinner(t("正在確認 GROBID 服務…", "Checking GROBID service…")):
-                check_grobid_ready(pipeline.grobid, APP_DIR)
-            st.session_state.pop("grobid_check_error", None)
-            grobid_status_note.success(t("Docker 與 GROBID 已就緒。", "Docker and GROBID are ready."))
-            grobid_metric.metric("GROBID", t("已就緒", "Ready"))
-        if uploaded:
-            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp:
-                temp.write(uploaded.getbuffer()); path = Path(temp.name)
-        st.session_state["result"] = pipeline.analyze_identifier(
-            identifier.strip(),
-            {"crossref": crossref, "openalex": openalex, "semantic_scholar": semantic_scholar},
-            path, force_refresh, update, language, use_grobid,
-        )
+        with analysis_slot() if settings.hosted else nullcontext():
+            if use_grobid and uploaded:
+                with st.spinner(t("正在確認 GROBID 服務…", "Checking GROBID service…")):
+                    check_grobid_ready(pipeline.grobid, APP_DIR)
+                st.session_state.pop("grobid_check_error", None)
+                grobid_status_note.success(t("Docker 與 GROBID 已就緒。", "Docker and GROBID are ready."))
+                grobid_metric.metric("GROBID", t("已就緒", "Ready"))
+            if uploaded:
+                with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp:
+                    path = Path(temp.name)
+                    temp.write(uploaded.getbuffer())
+                if settings.hosted:
+                    validate_pdf(path)
+            st.session_state["result"] = pipeline.analyze_identifier(
+                identifier.strip(),
+                {"crossref": crossref, "openalex": openalex, "semantic_scholar": semantic_scholar},
+                path, force_refresh, update, language, use_grobid,
+            )
         completed_result = st.session_state["result"]
         if completed_result is not None:
             logging.info(
@@ -706,6 +736,8 @@ if st.button(t("開始分析", "Start analysis"), type="primary", disabled=not (
                 analysis_id, completed_result.stats.get("reference_source"), len(completed_result.references),
             )
         bar.progress(1.0); text.write(t("分析完成", "Analysis complete"))
+    except HostingLimitError as exc:
+        st.warning(str(exc))
     except GrobidUnavailableError as exc:
         logging.warning("Analysis request %s failed: GROBID unavailable", analysis_id)
         st.session_state["grobid_check_error"] = str(exc)
