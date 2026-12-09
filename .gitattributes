@@ -1,0 +1,2 @@
+# Preserve the synthetic PDF fixture's byte offsets across Windows/Linux.
+web/tests/fixtures/*.pdf binary

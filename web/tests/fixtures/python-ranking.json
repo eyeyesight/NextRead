@@ -1,0 +1,3887 @@
+[
+  {
+    "input": [
+      {
+        "title": "Paper 0-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.835059865995,
+        "referenced_works": [
+          "W5",
+          "W6",
+          "W7"
+        ],
+        "author_h_index_median": 10,
+        "author_h_index_max": 48,
+        "source_h_index": 51,
+        "source_2yr_mean_citedness": 3.817139889837
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 0-0",
+        "local_in_degree": 0,
+        "local_pagerank": 1.0,
+        "local_connectivity": 0,
+        "priority_score": 65.5,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.835059865995,
+        "local_network_score": 0.5,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": 0.5,
+        "source_impact_score": 0.5
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 1-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "fwci": 0.0,
+        "referenced_works": [
+          "W4",
+          "W6",
+          "W10"
+        ],
+        "semantic_similarity": 0.35549960587,
+        "is_influential_citation": true,
+        "author_h_index_median": 16,
+        "source_h_index": 47
+      },
+      {
+        "title": "Paper 1-1",
+        "resolution_status": "unresolved",
+        "fwci": 2.0,
+        "citation_percentile": 0.855133003404,
+        "referenced_works": [
+          "W0",
+          "W6"
+        ],
+        "semantic_similarity": 0.66173196315,
+        "author_h_index_median": 21,
+        "author_h_index_max": 12,
+        "source_h_index": 31
+      },
+      {
+        "title": "Paper 1-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.21593893568,
+        "semantic_similarity": 0.727680104226,
+        "is_influential_citation": false,
+        "author_h_index_median": 24,
+        "author_h_index_max": 43
+      },
+      {
+        "title": "Paper 1-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_count": 5,
+        "citation_percentile": 0.973339807744,
+        "referenced_works": [
+          "W0",
+          "W5"
+        ],
+        "semantic_similarity": -0.276847337433,
+        "author_h_index_median": 5
+      },
+      {
+        "title": "Paper 1-4",
+        "resolution_status": "unresolved",
+        "openalex_id": "W4",
+        "fwci": 2.0,
+        "citation_percentile": 0.310096080658,
+        "referenced_works": [
+          "W0",
+          "W1"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 22,
+        "author_h_index_max": 39,
+        "source_h_index": 58,
+        "source_2yr_mean_citedness": 5.848979452417
+      },
+      {
+        "title": "Paper 1-5",
+        "resolution_status": "unresolved",
+        "openalex_id": "W5",
+        "citation_count": 5,
+        "semantic_similarity": -0.832702747968,
+        "is_influential_citation": true,
+        "author_h_index_median": 0,
+        "source_2yr_mean_citedness": 2.019517826523
+      },
+      {
+        "title": "Paper 1-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "referenced_works": [
+          "W2"
+        ],
+        "semantic_similarity": -0.948169793451,
+        "is_influential_citation": true,
+        "author_h_index_max": 47,
+        "source_2yr_mean_citedness": 6.458370117442
+      },
+      {
+        "title": "Paper 1-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W10"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_max": 38
+      },
+      {
+        "title": "Paper 1-8",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "citation_percentile": 0.471061114955,
+        "referenced_works": [
+          "W1",
+          "W2"
+        ],
+        "semantic_similarity": -0.739890995644,
+        "author_h_index_median": 15,
+        "author_h_index_max": 36,
+        "source_2yr_mean_citedness": 7.995117674492
+      },
+      {
+        "title": "Paper 1-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 5,
+        "citation_percentile": 0.435763842392,
+        "author_h_index_median": 10,
+        "author_h_index_max": 37,
+        "source_h_index": 67
+      },
+      {
+        "title": "Paper 1-10",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "citation_percentile": 0.249941353402,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W6"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_max": 18,
+        "source_2yr_mean_citedness": 5.836801132345
+      },
+      {
+        "title": "Paper 1-11",
+        "resolution_status": "unresolved",
+        "citation_count": 0,
+        "fwci": 2.0,
+        "citation_percentile": 0.344285412698,
+        "referenced_works": [
+          "W2",
+          "W4",
+          "W6",
+          "W11"
+        ],
+        "semantic_similarity": 0.403595208849,
+        "is_influential_citation": true,
+        "author_h_index_median": 2,
+        "author_h_index_max": 43,
+        "source_h_index": 39
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 1-1",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 75.6,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.855133003404,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.830865981575,
+        "influential_citation_score": null,
+        "author_impact_score": 0.457275,
+        "source_impact_score": 0.0
+      },
+      {
+        "title": "Paper 1-0",
+        "local_in_degree": 2,
+        "local_pagerank": 0.220525128421,
+        "local_connectivity": 4,
+        "priority_score": 60.0,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.083333333333,
+        "local_network_score": 1.0,
+        "semantic_relevance_score": 0.677749802935,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 1-3",
+        "local_in_degree": 0,
+        "local_pagerank": 0.06191696104,
+        "local_connectivity": 2,
+        "priority_score": 58.2,
+        "evidence_coverage": 80.0,
+        "field_impact_score": 0.973339807744,
+        "local_network_score": 0.333333333333,
+        "semantic_relevance_score": 0.361576331283,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 1-11",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 55.0,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.344285412698,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.701797604424,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.39333125,
+        "source_impact_score": 0.25
+      },
+      {
+        "title": "Paper 1-2",
+        "local_in_degree": 1,
+        "local_pagerank": 0.194210509855,
+        "local_connectivity": 1,
+        "priority_score": 51.2,
+        "evidence_coverage": 96.0,
+        "field_impact_score": 0.21593893568,
+        "local_network_score": 0.619047619048,
+        "semantic_relevance_score": 0.863840052113,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.92681875,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 1-6",
+        "local_in_degree": 1,
+        "local_pagerank": 0.1556409495,
+        "local_connectivity": 2,
+        "priority_score": 47.4,
+        "evidence_coverage": 64.0,
+        "field_impact_score": null,
+        "local_network_score": 0.666666666667,
+        "semantic_relevance_score": 0.025915103275,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.75
+      },
+      {
+        "title": "Paper 1-4",
+        "local_in_degree": 1,
+        "local_pagerank": 0.1556409495,
+        "local_connectivity": 2,
+        "priority_score": 44.2,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.310096080658,
+        "local_network_score": 0.666666666667,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.777425,
+        "source_impact_score": 0.625
+      },
+      {
+        "title": "Paper 1-10",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 42.0,
+        "evidence_coverage": 44.0,
+        "field_impact_score": 0.249941353402,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.25
+      },
+      {
+        "title": "Paper 1-5",
+        "local_in_degree": 1,
+        "local_pagerank": 0.088231579606,
+        "local_connectivity": 1,
+        "priority_score": 41.5,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.5,
+        "local_network_score": 0.47619047619,
+        "semantic_relevance_score": 0.083648626016,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.0
+      },
+      {
+        "title": "Paper 1-7",
+        "local_in_degree": 0,
+        "local_pagerank": 0.06191696104,
+        "local_connectivity": 0,
+        "priority_score": 39.2,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.416666666667,
+        "local_network_score": 0.119047619048,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 1-8",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 36.6,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.471061114955,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.130054502178,
+        "influential_citation_score": null,
+        "author_impact_score": 0.402425,
+        "source_impact_score": 1.0
+      },
+      {
+        "title": "Paper 1-9",
+        "local_in_degree": 0,
+        "local_pagerank": 0.06191696104,
+        "local_connectivity": 0,
+        "priority_score": 34.3,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.435763842392,
+        "local_network_score": 0.119047619048,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": 0.375,
+        "source_impact_score": 1.0
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 2-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "citation_count": 0,
+        "referenced_works": [
+          "W5",
+          "W6"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 24,
+        "author_h_index_max": 3,
+        "source_h_index": 30,
+        "source_2yr_mean_citedness": 5.948103060513
+      },
+      {
+        "title": "Paper 2-1",
+        "resolution_status": "unresolved",
+        "fwci": 0.0,
+        "is_influential_citation": false,
+        "author_h_index_median": 20,
+        "author_h_index_max": 13,
+        "source_h_index": 47,
+        "source_2yr_mean_citedness": 3.170843736499
+      },
+      {
+        "title": "Paper 2-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "citation_count": 5,
+        "referenced_works": [
+          "W0",
+          "W2",
+          "W5",
+          "W9"
+        ],
+        "is_influential_citation": false,
+        "source_h_index": 36
+      },
+      {
+        "title": "Paper 2-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_count": 5,
+        "citation_percentile": 0.025840838042,
+        "referenced_works": [
+          "W0",
+          "W6"
+        ],
+        "is_influential_citation": false,
+        "source_2yr_mean_citedness": 6.43517022666
+      },
+      {
+        "title": "Paper 2-4",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W1",
+          "W4",
+          "W5"
+        ],
+        "semantic_similarity": 0.906858078432,
+        "author_h_index_median": 3,
+        "author_h_index_max": 40,
+        "source_h_index": 40,
+        "source_2yr_mean_citedness": 5.880328465917
+      },
+      {
+        "title": "Paper 2-5",
+        "resolution_status": "unresolved",
+        "fwci": 0.0,
+        "referenced_works": [
+          "W0",
+          "W2",
+          "W7"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 3,
+        "author_h_index_max": 0,
+        "source_h_index": 53,
+        "source_2yr_mean_citedness": 0.096998275436
+      },
+      {
+        "title": "Paper 2-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "citation_count": 5,
+        "citation_percentile": 0.907058571409,
+        "semantic_similarity": -0.126876035078,
+        "author_h_index_median": 1,
+        "source_2yr_mean_citedness": 0.159620206828
+      },
+      {
+        "title": "Paper 2-7",
+        "resolution_status": "unresolved",
+        "citation_count": 0,
+        "fwci": 0.5,
+        "citation_percentile": 0.152726225844,
+        "referenced_works": [
+          "W7",
+          "W10"
+        ],
+        "semantic_similarity": -0.961719949437,
+        "author_h_index_median": 24,
+        "author_h_index_max": 34,
+        "source_h_index": 45
+      },
+      {
+        "title": "Paper 2-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "referenced_works": [
+          "W1",
+          "W8",
+          "W9"
+        ],
+        "semantic_similarity": 0.644547547279,
+        "is_influential_citation": true,
+        "source_h_index": 14,
+        "source_2yr_mean_citedness": 9.414229052772
+      },
+      {
+        "title": "Paper 2-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.793111631349,
+        "referenced_works": [
+          "W10"
+        ],
+        "semantic_similarity": -0.683012271175,
+        "author_h_index_median": 13,
+        "source_2yr_mean_citedness": 7.384446167483
+      },
+      {
+        "title": "Paper 2-10",
+        "resolution_status": "unresolved",
+        "openalex_id": "W10",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.940520729129,
+        "referenced_works": [
+          "W1",
+          "W4"
+        ],
+        "semantic_similarity": -0.337753760359,
+        "author_h_index_max": 24,
+        "source_h_index": 49,
+        "source_2yr_mean_citedness": 0.826302143512
+      },
+      {
+        "title": "Paper 2-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "referenced_works": [
+          "W0",
+          "W5"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 13,
+        "author_h_index_max": 8,
+        "source_h_index": 55
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 2-4",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 73.8,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.642857142857,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.953429039216,
+        "influential_citation_score": null,
+        "author_impact_score": 0.52095,
+        "source_impact_score": 0.4375
+      },
+      {
+        "title": "Paper 2-6",
+        "local_in_degree": 2,
+        "local_pagerank": 0.224630078809,
+        "local_connectivity": 2,
+        "priority_score": 67.2,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.907058571409,
+        "local_network_score": 0.714285714286,
+        "semantic_relevance_score": 0.436561982461,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.125
+      },
+      {
+        "title": "Paper 2-10",
+        "local_in_degree": 1,
+        "local_pagerank": 0.171099037589,
+        "local_connectivity": 1,
+        "priority_score": 59.3,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.940520729129,
+        "local_network_score": 0.452380952381,
+        "semantic_relevance_score": 0.331123119821,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 2-9",
+        "local_in_degree": 2,
+        "local_pagerank": 0.129768051035,
+        "local_connectivity": 3,
+        "priority_score": 57.1,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.793111631349,
+        "local_network_score": 0.666666666667,
+        "semantic_relevance_score": 0.158493864412,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.875
+      },
+      {
+        "title": "Paper 2-8",
+        "local_in_degree": 1,
+        "local_pagerank": 0.105732293878,
+        "local_connectivity": 3,
+        "priority_score": 52.5,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.142857142857,
+        "local_network_score": 0.5,
+        "semantic_relevance_score": 0.822273773639,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 2-0",
+        "local_in_degree": 3,
+        "local_pagerank": 0.162347031231,
+        "local_connectivity": 4,
+        "priority_score": 52.2,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.0625,
+        "local_network_score": 0.880952380952,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.6312,
+        "source_impact_score": 0.375
+      },
+      {
+        "title": "Paper 2-11",
+        "local_in_degree": 0,
+        "local_pagerank": 0.060795916767,
+        "local_connectivity": 1,
+        "priority_score": 51.2,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 1.0,
+        "local_network_score": 0.071428571429,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.43495,
+        "source_impact_score": 1.0
+      },
+      {
+        "title": "Paper 2-2",
+        "local_in_degree": 1,
+        "local_pagerank": 0.084831673924,
+        "local_connectivity": 4,
+        "priority_score": 45.7,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.5625,
+        "local_network_score": 0.547619047619,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.25
+      },
+      {
+        "title": "Paper 2-5",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 33.6,
+        "evidence_coverage": 50.0,
+        "field_impact_score": 0.142857142857,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.13065,
+        "source_impact_score": 0.4375
+      },
+      {
+        "title": "Paper 2-1",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 20.1,
+        "evidence_coverage": 50.0,
+        "field_impact_score": 0.142857142857,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.63065,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 2-7",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 19.1,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.152726225844,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.019140025281,
+        "influential_citation_score": null,
+        "author_impact_score": 0.8914,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 2-3",
+        "local_in_degree": 0,
+        "local_pagerank": 0.060795916767,
+        "local_connectivity": 2,
+        "priority_score": 11.5,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.025840838042,
+        "local_network_score": 0.166666666667,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.75
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 3-0",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.502319623989,
+        "referenced_works": [
+          "W8"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_max": 13
+      },
+      {
+        "title": "Paper 3-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "citation_count": 5,
+        "citation_percentile": 0.950649585724,
+        "referenced_works": [
+          "W5"
+        ],
+        "semantic_similarity": 0.618374704354,
+        "author_h_index_median": 2,
+        "author_h_index_max": 30,
+        "source_2yr_mean_citedness": 7.7884008835
+      },
+      {
+        "title": "Paper 3-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "citation_count": 0,
+        "citation_percentile": 0.543982466685,
+        "referenced_works": [
+          "W0"
+        ],
+        "semantic_similarity": 0.038111818126,
+        "author_h_index_median": 14,
+        "author_h_index_max": 16,
+        "source_h_index": 49,
+        "source_2yr_mean_citedness": 5.029116285983
+      },
+      {
+        "title": "Paper 3-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "fwci": 2.0,
+        "citation_percentile": 0.346288619493,
+        "referenced_works": [
+          "W6"
+        ],
+        "semantic_similarity": -0.076241457465,
+        "is_influential_citation": true,
+        "author_h_index_median": 22,
+        "author_h_index_max": 0,
+        "source_h_index": 5
+      },
+      {
+        "title": "Paper 3-4",
+        "resolution_status": "unresolved",
+        "openalex_id": "W4",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.514779716652,
+        "referenced_works": [
+          "W2",
+          "W3",
+          "W4",
+          "W7"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 18,
+        "author_h_index_max": 36,
+        "source_h_index": 30,
+        "source_2yr_mean_citedness": 7.806766039541
+      },
+      {
+        "title": "Paper 3-5",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "citation_percentile": 0.86081403263,
+        "referenced_works": [
+          "W0",
+          "W6"
+        ],
+        "semantic_similarity": 0.770853366802,
+        "is_influential_citation": false,
+        "author_h_index_median": 7,
+        "author_h_index_max": 46,
+        "source_h_index": 21
+      },
+      {
+        "title": "Paper 3-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "fwci": 0.5,
+        "citation_percentile": 0.019446840072,
+        "referenced_works": [
+          "W1",
+          "W4",
+          "W6"
+        ],
+        "semantic_similarity": 0.417583443929,
+        "is_influential_citation": false,
+        "source_h_index": 54,
+        "source_2yr_mean_citedness": 0.126497726321
+      },
+      {
+        "title": "Paper 3-7",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.5506827848,
+        "referenced_works": [
+          "W3",
+          "W4",
+          "W7",
+          "W8",
+          "W9"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 4,
+        "author_h_index_max": 31,
+        "source_h_index": 39,
+        "source_2yr_mean_citedness": 5.441310834965
+      },
+      {
+        "title": "Paper 3-8",
+        "resolution_status": "unresolved",
+        "citation_count": 0,
+        "fwci": 0.5,
+        "citation_percentile": 0.572719755677,
+        "referenced_works": [
+          "W6",
+          "W11"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_max": 41,
+        "source_2yr_mean_citedness": 4.548328451841
+      },
+      {
+        "title": "Paper 3-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 5,
+        "referenced_works": [
+          "W2"
+        ],
+        "semantic_similarity": -0.285629309045,
+        "author_h_index_median": 17,
+        "author_h_index_max": 24,
+        "source_h_index": 1,
+        "source_2yr_mean_citedness": 1.299893442321
+      },
+      {
+        "title": "Paper 3-10",
+        "resolution_status": "unresolved",
+        "openalex_id": "W10",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W6",
+          "W9"
+        ],
+        "semantic_similarity": 0.347436414429,
+        "author_h_index_max": 45,
+        "source_h_index": 2,
+        "source_2yr_mean_citedness": 6.651480177056
+      },
+      {
+        "title": "Paper 3-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "citation_count": 5,
+        "fwci": 2.0,
+        "referenced_works": [
+          "W4"
+        ],
+        "semantic_similarity": -0.384331010209,
+        "is_influential_citation": false,
+        "author_h_index_median": 20,
+        "author_h_index_max": 39,
+        "source_h_index": 52
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 3-4",
+        "local_in_degree": 3,
+        "local_pagerank": 0.215295937126,
+        "local_connectivity": 6,
+        "priority_score": 73.4,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.514779716652,
+        "local_network_score": 0.904761904762,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.66968,
+        "source_impact_score": 0.75
+      },
+      {
+        "title": "Paper 3-5",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 70.5,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.86081403263,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.885426683401,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.5645,
+        "source_impact_score": 0.375
+      },
+      {
+        "title": "Paper 3-1",
+        "local_in_degree": 1,
+        "local_pagerank": 0.112931665194,
+        "local_connectivity": 1,
+        "priority_score": 68.9,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.950649585724,
+        "local_network_score": 0.357142857143,
+        "semantic_relevance_score": 0.809187352177,
+        "influential_citation_score": null,
+        "author_impact_score": 0.15612,
+        "source_impact_score": 0.857142857143
+      },
+      {
+        "title": "Paper 3-8",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 64.4,
+        "evidence_coverage": 44.0,
+        "field_impact_score": 0.572719755677,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.285714285714
+      },
+      {
+        "title": "Paper 3-2",
+        "local_in_degree": 2,
+        "local_pagerank": 0.168607665968,
+        "local_connectivity": 2,
+        "priority_score": 55.3,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.543982466685,
+        "local_network_score": 0.642857142857,
+        "semantic_relevance_score": 0.519055909063,
+        "influential_citation_score": null,
+        "author_impact_score": 0.33936,
+        "source_impact_score": 0.589285714286
+      },
+      {
+        "title": "Paper 3-3",
+        "local_in_degree": 1,
+        "local_pagerank": 0.109664414477,
+        "local_connectivity": 2,
+        "priority_score": 47.9,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.346288619493,
+        "local_network_score": 0.452380952381,
+        "semantic_relevance_score": 0.461879271268,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.6097,
+        "source_impact_score": 0.25
+      },
+      {
+        "title": "Paper 3-6",
+        "local_in_degree": 3,
+        "local_pagerank": 0.226827255107,
+        "local_connectivity": 6,
+        "priority_score": 46.9,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.019446840072,
+        "local_network_score": 0.952380952381,
+        "semantic_relevance_score": 0.708791721965,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 3-11",
+        "local_in_degree": 0,
+        "local_pagerank": 0.0486637524,
+        "local_connectivity": 1,
+        "priority_score": 45.9,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.9375,
+        "local_network_score": 0.071428571429,
+        "semantic_relevance_score": 0.307834494896,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.79581,
+        "source_impact_score": 0.875
+      },
+      {
+        "title": "Paper 3-10",
+        "local_in_degree": 0,
+        "local_pagerank": 0.0486637524,
+        "local_connectivity": 2,
+        "priority_score": 44.1,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.4375,
+        "local_network_score": 0.214285714286,
+        "semantic_relevance_score": 0.673718207214,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.419642857143
+      },
+      {
+        "title": "Paper 3-9",
+        "local_in_degree": 1,
+        "local_pagerank": 0.069345557328,
+        "local_connectivity": 2,
+        "priority_score": 41.3,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.5,
+        "local_network_score": 0.404761904762,
+        "semantic_relevance_score": 0.357185345477,
+        "influential_citation_score": null,
+        "author_impact_score": 0.46549,
+        "source_impact_score": 0.071428571429
+      },
+      {
+        "title": "Paper 3-7",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 41.2,
+        "evidence_coverage": 50.0,
+        "field_impact_score": 0.5506827848,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.28225,
+        "source_impact_score": 0.598214285714
+      },
+      {
+        "title": "Paper 3-0",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 37.7,
+        "evidence_coverage": 40.0,
+        "field_impact_score": 0.502319623989,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": null
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 4-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "citation_percentile": 0.912217940249,
+        "referenced_works": [
+          "W3",
+          "W4",
+          "W5"
+        ],
+        "semantic_similarity": 0.169263324148,
+        "author_h_index_median": 10,
+        "author_h_index_max": 33
+      },
+      {
+        "title": "Paper 4-1",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W2",
+          "W3",
+          "W10"
+        ],
+        "semantic_similarity": -0.474411072712,
+        "author_h_index_median": 7,
+        "source_h_index": 5
+      },
+      {
+        "title": "Paper 4-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "fwci": 0.0,
+        "citation_percentile": 0.276114400406,
+        "referenced_works": [
+          "W2",
+          "W6",
+          "W8",
+          "W9"
+        ],
+        "semantic_similarity": 0.030548158693,
+        "author_h_index_median": 3,
+        "source_h_index": 55,
+        "source_2yr_mean_citedness": 7.021832979485
+      },
+      {
+        "title": "Paper 4-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W11"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_max": 17,
+        "source_h_index": 59,
+        "source_2yr_mean_citedness": 5.282053417893
+      },
+      {
+        "title": "Paper 4-4",
+        "resolution_status": "unresolved",
+        "openalex_id": "W4",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "referenced_works": [
+          "W2",
+          "W4",
+          "W8"
+        ],
+        "semantic_similarity": -0.262893701881,
+        "is_influential_citation": true,
+        "author_h_index_median": 2,
+        "author_h_index_max": 11,
+        "source_h_index": 39,
+        "source_2yr_mean_citedness": 1.388557576796
+      },
+      {
+        "title": "Paper 4-5",
+        "resolution_status": "unresolved",
+        "openalex_id": "W5",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "citation_percentile": 0.051699060385,
+        "referenced_works": [
+          "W10",
+          "W11"
+        ],
+        "semantic_similarity": 0.164713680359,
+        "is_influential_citation": false,
+        "author_h_index_median": 10,
+        "author_h_index_max": 23,
+        "source_h_index": 18,
+        "source_2yr_mean_citedness": 2.95584514779
+      },
+      {
+        "title": "Paper 4-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "citation_percentile": 0.476490211523,
+        "referenced_works": [
+          "W9"
+        ],
+        "author_h_index_max": 22
+      },
+      {
+        "title": "Paper 4-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.741735751404,
+        "referenced_works": [
+          "W0"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 14,
+        "author_h_index_max": 6,
+        "source_2yr_mean_citedness": 2.616851043357
+      },
+      {
+        "title": "Paper 4-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "citation_count": 0,
+        "citation_percentile": 0.11058525511,
+        "referenced_works": [
+          "W8",
+          "W10",
+          "W11"
+        ],
+        "semantic_similarity": -0.17402220872,
+        "source_h_index": 11,
+        "source_2yr_mean_citedness": 2.064025828646
+      },
+      {
+        "title": "Paper 4-9",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W10"
+        ],
+        "semantic_similarity": -0.059248627742,
+        "is_influential_citation": true,
+        "author_h_index_max": 49,
+        "source_h_index": 17,
+        "source_2yr_mean_citedness": 8.040807892203
+      },
+      {
+        "title": "Paper 4-10",
+        "resolution_status": "unresolved",
+        "openalex_id": "W10",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.161332705373,
+        "referenced_works": [
+          "W1",
+          "W8"
+        ],
+        "semantic_similarity": 0.54745857879,
+        "author_h_index_max": 40,
+        "source_h_index": 42,
+        "source_2yr_mean_citedness": 0.582952232234
+      },
+      {
+        "title": "Paper 4-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.230447158252,
+        "referenced_works": [
+          "W4"
+        ],
+        "semantic_similarity": 0.63799457166,
+        "is_influential_citation": true,
+        "author_h_index_median": 3,
+        "author_h_index_max": 21,
+        "source_h_index": 54,
+        "source_2yr_mean_citedness": 4.718599176788
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 4-4",
+        "local_in_degree": 3,
+        "local_pagerank": 0.202273910213,
+        "local_connectivity": 6,
+        "priority_score": 68.0,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.85,
+        "local_network_score": 0.87037037037,
+        "semantic_relevance_score": 0.36855314906,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.0487875,
+        "source_impact_score": 0.3125
+      },
+      {
+        "title": "Paper 4-0",
+        "local_in_degree": 1,
+        "local_pagerank": 0.035527150836,
+        "local_connectivity": 4,
+        "priority_score": 65.9,
+        "evidence_coverage": 86.0,
+        "field_impact_score": 0.912217940249,
+        "local_network_score": 0.407407407407,
+        "semantic_relevance_score": 0.584631662074,
+        "influential_citation_score": null,
+        "author_impact_score": 0.75,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 4-11",
+        "local_in_degree": 3,
+        "local_pagerank": 0.136110691512,
+        "local_connectivity": 4,
+        "priority_score": 60.4,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.230447158252,
+        "local_network_score": 0.740740740741,
+        "semantic_relevance_score": 0.81899728583,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.2987875,
+        "source_impact_score": 0.6875
+      },
+      {
+        "title": "Paper 4-9",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 52.5,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.4,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.470375686129,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.625
+      },
+      {
+        "title": "Paper 4-2",
+        "local_in_degree": 2,
+        "local_pagerank": 0.106763310958,
+        "local_connectivity": 5,
+        "priority_score": 48.7,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.276114400406,
+        "local_network_score": 0.648148148148,
+        "semantic_relevance_score": 0.515274079346,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.875
+      },
+      {
+        "title": "Paper 4-8",
+        "local_in_degree": 4,
+        "local_pagerank": 0.280897140271,
+        "local_connectivity": 7,
+        "priority_score": 46.9,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.11058525511,
+        "local_network_score": 1.0,
+        "semantic_relevance_score": 0.41298889564,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.1875
+      },
+      {
+        "title": "Paper 4-10",
+        "local_in_degree": 2,
+        "local_pagerank": 0.111230924293,
+        "local_connectivity": 3,
+        "priority_score": 46.8,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.161332705373,
+        "local_network_score": 0.555555555556,
+        "semantic_relevance_score": 0.773729289395,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.3125
+      },
+      {
+        "title": "Paper 4-3",
+        "local_in_degree": 1,
+        "local_pagerank": 0.02926991881,
+        "local_connectivity": 2,
+        "priority_score": 45.0,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.4,
+        "local_network_score": 0.222222222222,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.875
+      },
+      {
+        "title": "Paper 4-6",
+        "local_in_degree": 1,
+        "local_pagerank": 0.049453343512,
+        "local_connectivity": 1,
+        "priority_score": 37.8,
+        "evidence_coverage": 55.0,
+        "field_impact_score": 0.476490211523,
+        "local_network_score": 0.259259259259,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 4-7",
+        "local_in_degree": 0,
+        "local_pagerank": 0.019203690786,
+        "local_connectivity": 1,
+        "priority_score": 37.2,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.741735751404,
+        "local_network_score": 0.018518518519,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.6097,
+        "source_impact_score": 0.375
+      },
+      {
+        "title": "Paper 4-1",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 31.5,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.4,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.262794463644,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.0
+      },
+      {
+        "title": "Paper 4-5",
+        "local_in_degree": 1,
+        "local_pagerank": 0.02926991881,
+        "local_connectivity": 3,
+        "priority_score": 29.0,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.051699060385,
+        "local_network_score": 0.277777777778,
+        "semantic_relevance_score": 0.582356840179,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.7012125,
+        "source_impact_score": 0.4375
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 5-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.230174041556,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W7",
+          "W11"
+        ],
+        "author_h_index_median": 19,
+        "source_2yr_mean_citedness": 9.98213832075
+      },
+      {
+        "title": "Paper 5-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "citation_count": 5,
+        "citation_percentile": 0.218141072172,
+        "referenced_works": [
+          "W9"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 5,
+        "author_h_index_max": 8,
+        "source_h_index": 60,
+        "source_2yr_mean_citedness": 8.134882050649
+      },
+      {
+        "title": "Paper 5-2",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "citation_percentile": 0.704362988269,
+        "referenced_works": [
+          "W6"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 7,
+        "author_h_index_max": 29,
+        "source_h_index": 1,
+        "source_2yr_mean_citedness": 9.279068311868
+      },
+      {
+        "title": "Paper 5-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_count": 5,
+        "citation_percentile": 0.319974138273,
+        "referenced_works": [
+          "W10"
+        ],
+        "semantic_similarity": -0.261750185618,
+        "is_influential_citation": false,
+        "author_h_index_median": 21,
+        "author_h_index_max": 7,
+        "source_h_index": 1,
+        "source_2yr_mean_citedness": 3.551411099208
+      },
+      {
+        "title": "Paper 5-4",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.622259801235,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W9"
+        ],
+        "semantic_similarity": 0.972673100301,
+        "is_influential_citation": true,
+        "author_h_index_median": 20,
+        "author_h_index_max": 27,
+        "source_h_index": 13,
+        "source_2yr_mean_citedness": 3.65253194236
+      },
+      {
+        "title": "Paper 5-5",
+        "resolution_status": "unresolved",
+        "citation_count": 0,
+        "fwci": 0.5,
+        "citation_percentile": 0.498249064722,
+        "referenced_works": [
+          "W8",
+          "W10"
+        ],
+        "semantic_similarity": -0.266333473348,
+        "author_h_index_median": 16
+      },
+      {
+        "title": "Paper 5-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W1",
+          "W5",
+          "W7"
+        ],
+        "semantic_similarity": -0.549988589081,
+        "is_influential_citation": true,
+        "author_h_index_median": 10,
+        "author_h_index_max": 30
+      },
+      {
+        "title": "Paper 5-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.790135657343,
+        "semantic_similarity": -0.53803819335,
+        "author_h_index_median": 21,
+        "author_h_index_max": 22,
+        "source_h_index": 55,
+        "source_2yr_mean_citedness": 0.011055540623
+      },
+      {
+        "title": "Paper 5-8",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.93837072843,
+        "referenced_works": [
+          "W4",
+          "W6",
+          "W7"
+        ],
+        "semantic_similarity": 0.822795774936,
+        "author_h_index_median": 13,
+        "author_h_index_max": 22,
+        "source_2yr_mean_citedness": 6.276574257839
+      },
+      {
+        "title": "Paper 5-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "referenced_works": [
+          "W2"
+        ],
+        "author_h_index_max": 40,
+        "source_h_index": 8
+      },
+      {
+        "title": "Paper 5-10",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "citation_percentile": 0.212830815799,
+        "referenced_works": [
+          "W2",
+          "W3",
+          "W6"
+        ],
+        "semantic_similarity": 0.618499683789,
+        "author_h_index_median": 11,
+        "author_h_index_max": 14,
+        "source_h_index": 43,
+        "source_2yr_mean_citedness": 1.667309534741
+      },
+      {
+        "title": "Paper 5-11",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 2.0,
+        "author_h_index_median": 15,
+        "author_h_index_max": 16,
+        "source_h_index": 34,
+        "source_2yr_mean_citedness": 9.273025031024
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 5-8",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 85.5,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.93837072843,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.911397887468,
+        "influential_citation_score": null,
+        "author_impact_score": 0.43903,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 5-11",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 82.8,
+        "evidence_coverage": 40.0,
+        "field_impact_score": 0.928571428571,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": 0.43495,
+        "source_impact_score": 0.660714285714
+      },
+      {
+        "title": "Paper 5-4",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 79.2,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.622259801235,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.98633655015,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.74796,
+        "source_impact_score": 0.401785714286
+      },
+      {
+        "title": "Paper 5-9",
+        "local_in_degree": 1,
+        "local_pagerank": 0.265804767006,
+        "local_connectivity": 1,
+        "priority_score": 73.2,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.928571428571,
+        "local_network_score": 0.566666666667,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.285714285714
+      },
+      {
+        "title": "Paper 5-2",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 70.4,
+        "evidence_coverage": 50.0,
+        "field_impact_score": 0.704362988269,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.364536666667,
+        "source_impact_score": 0.473214285714
+      },
+      {
+        "title": "Paper 5-7",
+        "local_in_degree": 2,
+        "local_pagerank": 0.189949129038,
+        "local_connectivity": 2,
+        "priority_score": 59.3,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.790135657343,
+        "local_network_score": 0.7,
+        "semantic_relevance_score": 0.230980903325,
+        "influential_citation_score": null,
+        "author_impact_score": 0.774365,
+        "source_impact_score": 0.428571428571
+      },
+      {
+        "title": "Paper 5-1",
+        "local_in_degree": 2,
+        "local_pagerank": 0.189949129038,
+        "local_connectivity": 3,
+        "priority_score": 53.4,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.218141072172,
+        "local_network_score": 0.8,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.043366666667,
+        "source_impact_score": 0.8125
+      },
+      {
+        "title": "Paper 5-10",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 46.0,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.212830815799,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.809249841894,
+        "influential_citation_score": null,
+        "author_impact_score": 0.269643333333,
+        "source_impact_score": 0.419642857143
+      },
+      {
+        "title": "Paper 5-0",
+        "local_in_degree": 1,
+        "local_pagerank": 0.145601467217,
+        "local_connectivity": 4,
+        "priority_score": 45.3,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.230174041556,
+        "local_network_score": 0.633333333333,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 1.0
+      },
+      {
+        "title": "Paper 5-5",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 43.9,
+        "evidence_coverage": 55.0,
+        "field_impact_score": 0.498249064722,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.366833263326,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 5-6",
+        "local_in_degree": 0,
+        "local_pagerank": 0.10434775385,
+        "local_connectivity": 2,
+        "priority_score": 40.9,
+        "evidence_coverage": 96.0,
+        "field_impact_score": 0.5,
+        "local_network_score": 0.233333333333,
+        "semantic_relevance_score": 0.22500570546,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.468873333333,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 5-3",
+        "local_in_degree": 0,
+        "local_pagerank": 0.10434775385,
+        "local_connectivity": 0,
+        "priority_score": 24.6,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.319974138273,
+        "local_network_score": 0.066666666667,
+        "semantic_relevance_score": 0.369124907191,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.579215,
+        "source_impact_score": 0.160714285714
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 6-0",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.712259172945,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W8"
+        ],
+        "semantic_similarity": 0.281211006012,
+        "is_influential_citation": true,
+        "author_h_index_median": 6,
+        "author_h_index_max": 2,
+        "source_h_index": 44,
+        "source_2yr_mean_citedness": 5.46083458601
+      },
+      {
+        "title": "Paper 6-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "citation_percentile": 0.214936722476,
+        "referenced_works": [
+          "W4"
+        ],
+        "semantic_similarity": -0.179282494056,
+        "is_influential_citation": false,
+        "author_h_index_median": 17,
+        "source_h_index": 48
+      },
+      {
+        "title": "Paper 6-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "citation_count": 0,
+        "citation_percentile": 0.709052139353,
+        "referenced_works": [
+          "W0",
+          "W1"
+        ],
+        "semantic_similarity": 0.432897283699,
+        "author_h_index_median": 15,
+        "source_2yr_mean_citedness": 0.419918581466
+      },
+      {
+        "title": "Paper 6-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "fwci": 2.0,
+        "citation_percentile": 0.201642579414,
+        "referenced_works": [
+          "W6",
+          "W7",
+          "W8",
+          "W11"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 13,
+        "source_h_index": 45,
+        "source_2yr_mean_citedness": 3.221001764826
+      },
+      {
+        "title": "Paper 6-4",
+        "resolution_status": "unresolved",
+        "openalex_id": "W4",
+        "fwci": 0.5,
+        "citation_percentile": 0.583485758024,
+        "referenced_works": [
+          "W3"
+        ],
+        "source_h_index": 67
+      },
+      {
+        "title": "Paper 6-5",
+        "resolution_status": "unresolved",
+        "openalex_id": "W5",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.911907028061,
+        "referenced_works": [
+          "W3"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 1,
+        "author_h_index_max": 28,
+        "source_h_index": 31
+      },
+      {
+        "title": "Paper 6-6",
+        "resolution_status": "unresolved",
+        "citation_count": 0,
+        "citation_percentile": 0.134965428707,
+        "referenced_works": [
+          "W0",
+          "W3"
+        ],
+        "semantic_similarity": 0.28836261448,
+        "is_influential_citation": true,
+        "author_h_index_median": 22,
+        "author_h_index_max": 11,
+        "source_h_index": 59,
+        "source_2yr_mean_citedness": 3.465138377061
+      },
+      {
+        "title": "Paper 6-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W3",
+          "W5",
+          "W8",
+          "W10",
+          "W11"
+        ],
+        "semantic_similarity": -0.822872316724,
+        "is_influential_citation": false,
+        "author_h_index_max": 28,
+        "source_2yr_mean_citedness": 3.855836521121
+      },
+      {
+        "title": "Paper 6-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W2"
+        ],
+        "semantic_similarity": -0.823220332255,
+        "is_influential_citation": false,
+        "author_h_index_median": 23,
+        "author_h_index_max": 30,
+        "source_h_index": 56,
+        "source_2yr_mean_citedness": 7.82424894077
+      },
+      {
+        "title": "Paper 6-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 100,
+        "fwci": 2.0,
+        "citation_percentile": 0.963028908663,
+        "referenced_works": [
+          "W2",
+          "W3",
+          "W7",
+          "W8",
+          "W9"
+        ],
+        "semantic_similarity": 0.875959803712,
+        "is_influential_citation": false,
+        "author_h_index_median": 17,
+        "source_h_index": 68,
+        "source_2yr_mean_citedness": 6.909983604497
+      },
+      {
+        "title": "Paper 6-10",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "referenced_works": [
+          "W1"
+        ],
+        "semantic_similarity": 0.747300273372,
+        "is_influential_citation": false,
+        "author_h_index_max": 23,
+        "source_h_index": 57,
+        "source_2yr_mean_citedness": 2.641761491091
+      },
+      {
+        "title": "Paper 6-11",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "citation_percentile": 0.393591619316,
+        "referenced_works": [
+          "W0",
+          "W2",
+          "W8"
+        ],
+        "semantic_similarity": -0.125799012623,
+        "is_influential_citation": false,
+        "author_h_index_median": 18,
+        "source_h_index": 24
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 6-10",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 71.3,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.857142857143,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.873650136686,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.404761904762
+      },
+      {
+        "title": "Paper 6-9",
+        "local_in_degree": 1,
+        "local_pagerank": 0.022590361446,
+        "local_connectivity": 6,
+        "priority_score": 68.5,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.963028908663,
+        "local_network_score": 0.333333333333,
+        "semantic_relevance_score": 0.937979901856,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.928571428571
+      },
+      {
+        "title": "Paper 6-0",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 66.3,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.712259172945,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.640605503006,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.0762125,
+        "source_impact_score": 0.468253968254
+      },
+      {
+        "title": "Paper 6-2",
+        "local_in_degree": 2,
+        "local_pagerank": 0.14120295149,
+        "local_connectivity": 3,
+        "priority_score": 61.5,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.709052139353,
+        "local_network_score": 0.5,
+        "semantic_relevance_score": 0.71644864185,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.0
+      },
+      {
+        "title": "Paper 6-3",
+        "local_in_degree": 4,
+        "local_pagerank": 0.217644220384,
+        "local_connectivity": 6,
+        "priority_score": 59.6,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.201642579414,
+        "local_network_score": 0.952380952381,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.309523809524
+      },
+      {
+        "title": "Paper 6-5",
+        "local_in_degree": 1,
+        "local_pagerank": 0.043206254494,
+        "local_connectivity": 2,
+        "priority_score": 56.6,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.911907028061,
+        "local_network_score": 0.119047619048,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.27321,
+        "source_impact_score": 0.111111111111
+      },
+      {
+        "title": "Paper 6-4",
+        "local_in_degree": 1,
+        "local_pagerank": 0.157495244965,
+        "local_connectivity": 2,
+        "priority_score": 48.8,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.583485758024,
+        "local_network_score": 0.309523809524,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.888888888889
+      },
+      {
+        "title": "Paper 6-6",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 48.3,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.134965428707,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.64418130724,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.6115475,
+        "source_impact_score": 0.603174603175
+      },
+      {
+        "title": "Paper 6-8",
+        "local_in_degree": 3,
+        "local_pagerank": 0.139544572526,
+        "local_connectivity": 4,
+        "priority_score": 39.3,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.416666666667,
+        "local_network_score": 0.619047619048,
+        "semantic_relevance_score": 0.088389833872,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 1.0,
+        "source_impact_score": 0.777777777778
+      },
+      {
+        "title": "Paper 6-1",
+        "local_in_degree": 2,
+        "local_pagerank": 0.163228076663,
+        "local_connectivity": 3,
+        "priority_score": 35.5,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.214936722476,
+        "local_network_score": 0.595238095238,
+        "semantic_relevance_score": 0.410358752972,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.444444444444
+      },
+      {
+        "title": "Paper 6-7",
+        "local_in_degree": 2,
+        "local_pagerank": 0.115088318032,
+        "local_connectivity": 6,
+        "priority_score": 33.3,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.416666666667,
+        "local_network_score": 0.571428571429,
+        "semantic_relevance_score": 0.088563841638,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.571428571429
+      },
+      {
+        "title": "Paper 6-11",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 32.9,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.393591619316,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.437100493688,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.0
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 7-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.813629677936,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W9"
+        ],
+        "semantic_similarity": 0.150358006556,
+        "is_influential_citation": true,
+        "author_h_index_median": 16,
+        "author_h_index_max": 34,
+        "source_h_index": 7,
+        "source_2yr_mean_citedness": 3.711927214557
+      },
+      {
+        "title": "Paper 7-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "referenced_works": [
+          "W0",
+          "W4",
+          "W6",
+          "W8",
+          "W9",
+          "W10"
+        ],
+        "semantic_similarity": 0.990310646904,
+        "is_influential_citation": true,
+        "author_h_index_median": 11,
+        "author_h_index_max": 25
+      },
+      {
+        "title": "Paper 7-2",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "citation_percentile": 0.816174387208,
+        "referenced_works": [
+          "W9",
+          "W10"
+        ],
+        "semantic_similarity": -0.10438826668,
+        "is_influential_citation": false,
+        "author_h_index_median": 2,
+        "author_h_index_max": 11,
+        "source_h_index": 21,
+        "source_2yr_mean_citedness": 3.142068017951
+      },
+      {
+        "title": "Paper 7-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_count": 5,
+        "referenced_works": [
+          "W4"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 10,
+        "author_h_index_max": 22,
+        "source_h_index": 25
+      },
+      {
+        "title": "Paper 7-4",
+        "resolution_status": "unresolved",
+        "citation_percentile": 0.063497102381,
+        "referenced_works": [
+          "W1",
+          "W3",
+          "W7",
+          "W9"
+        ],
+        "semantic_similarity": 0.31179009897,
+        "is_influential_citation": false,
+        "author_h_index_median": 9,
+        "source_2yr_mean_citedness": 5.486114663081
+      },
+      {
+        "title": "Paper 7-5",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "citation_percentile": 0.763407031326,
+        "referenced_works": [
+          "W1",
+          "W8",
+          "W11"
+        ],
+        "semantic_similarity": 0.289077432943,
+        "is_influential_citation": true,
+        "author_h_index_max": 24
+      },
+      {
+        "title": "Paper 7-6",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "citation_percentile": 0.7005734525,
+        "referenced_works": [
+          "W9"
+        ],
+        "author_h_index_max": 47,
+        "source_h_index": 66,
+        "source_2yr_mean_citedness": 3.681679761533
+      },
+      {
+        "title": "Paper 7-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "citation_count": 0,
+        "fwci": 0.0,
+        "citation_percentile": 0.95574611427,
+        "referenced_works": [
+          "W9"
+        ],
+        "semantic_similarity": -0.070726019928,
+        "is_influential_citation": false,
+        "author_h_index_max": 31,
+        "source_h_index": 37,
+        "source_2yr_mean_citedness": 9.991099728903
+      },
+      {
+        "title": "Paper 7-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W8"
+        ],
+        "semantic_similarity": -0.512750620114,
+        "is_influential_citation": true,
+        "author_h_index_median": 15
+      },
+      {
+        "title": "Paper 7-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 5,
+        "citation_percentile": 0.226644555385,
+        "referenced_works": [
+          "W4",
+          "W11"
+        ],
+        "semantic_similarity": 0.914619417026,
+        "author_h_index_median": 3
+      },
+      {
+        "title": "Paper 7-10",
+        "resolution_status": "unresolved",
+        "openalex_id": "W10",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.052211058042,
+        "referenced_works": [
+          "W0",
+          "W7",
+          "W11"
+        ],
+        "semantic_similarity": 0.266540691912,
+        "author_h_index_median": 18,
+        "source_h_index": 27,
+        "source_2yr_mean_citedness": 1.33795748782
+      },
+      {
+        "title": "Paper 7-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.16085927238,
+        "semantic_similarity": 0.394581161583,
+        "is_influential_citation": false,
+        "source_h_index": 16
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 7-1",
+        "local_in_degree": 1,
+        "local_pagerank": 0.069585531367,
+        "local_connectivity": 5,
+        "priority_score": 77.6,
+        "evidence_coverage": 66.0,
+        "field_impact_score": null,
+        "local_network_score": 0.52380952381,
+        "semantic_relevance_score": 0.995155323452,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.54355,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 7-0",
+        "local_in_degree": 3,
+        "local_pagerank": 0.100231729531,
+        "local_connectivity": 6,
+        "priority_score": 75.9,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.813629677936,
+        "local_network_score": 0.833333333333,
+        "semantic_relevance_score": 0.575179003278,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.84785,
+        "source_impact_score": 0.3
+      },
+      {
+        "title": "Paper 7-5",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 75.4,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.763407031326,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.644538716472,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 7-6",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 70.1,
+        "evidence_coverage": 34.0,
+        "field_impact_score": 0.7005734525,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.7
+      },
+      {
+        "title": "Paper 7-9",
+        "local_in_degree": 3,
+        "local_pagerank": 0.132861492263,
+        "local_connectivity": 4,
+        "priority_score": 62.2,
+        "evidence_coverage": 80.0,
+        "field_impact_score": 0.226644555385,
+        "local_network_score": 0.761904761905,
+        "semantic_relevance_score": 0.957309708513,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 7-8",
+        "local_in_degree": 2,
+        "local_pagerank": 0.373137417408,
+        "local_connectivity": 3,
+        "priority_score": 56.5,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.583333333333,
+        "local_network_score": 0.690476190476,
+        "semantic_relevance_score": 0.243624689943,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 7-7",
+        "local_in_degree": 1,
+        "local_pagerank": 0.057045588439,
+        "local_connectivity": 2,
+        "priority_score": 53.7,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.95574611427,
+        "local_network_score": 0.261904761905,
+        "semantic_relevance_score": 0.464636990036,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.916666666667
+      },
+      {
+        "title": "Paper 7-2",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 49.0,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.816174387208,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.44780586666,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.0,
+        "source_impact_score": 0.266666666667
+      },
+      {
+        "title": "Paper 7-11",
+        "local_in_degree": 2,
+        "local_pagerank": 0.169978461327,
+        "local_connectivity": 2,
+        "priority_score": 39.6,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.16085927238,
+        "local_network_score": 0.571428571429,
+        "semantic_relevance_score": 0.697290580792,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.166666666667
+      },
+      {
+        "title": "Paper 7-3",
+        "local_in_degree": 0,
+        "local_pagerank": 0.041186389979,
+        "local_connectivity": 0,
+        "priority_score": 38.6,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.5,
+        "local_network_score": 0.0,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.32635,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 7-10",
+        "local_in_degree": 1,
+        "local_pagerank": 0.055973389684,
+        "local_connectivity": 4,
+        "priority_score": 32.9,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.052211058042,
+        "local_network_score": 0.357142857143,
+        "semantic_relevance_score": 0.633270345956,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.333333333333
+      },
+      {
+        "title": "Paper 7-4",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 31.2,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.063497102381,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.655895049485,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.8
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 8-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "fwci": 2.0,
+        "citation_percentile": 0.472471165053,
+        "referenced_works": [
+          "W1",
+          "W8"
+        ],
+        "semantic_similarity": -0.132138422726,
+        "is_influential_citation": false,
+        "author_h_index_median": 12,
+        "author_h_index_max": 24,
+        "source_h_index": 20
+      },
+      {
+        "title": "Paper 8-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "citation_count": 0,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W4",
+          "W9",
+          "W10"
+        ],
+        "semantic_similarity": -0.684411762174,
+        "is_influential_citation": false,
+        "author_h_index_median": 0,
+        "author_h_index_max": 45,
+        "source_h_index": 14
+      },
+      {
+        "title": "Paper 8-2",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "citation_percentile": 0.284349183809,
+        "referenced_works": [
+          "W4",
+          "W10",
+          "W11"
+        ],
+        "author_h_index_median": 3,
+        "source_h_index": 44,
+        "source_2yr_mean_citedness": 0.542737774059
+      },
+      {
+        "title": "Paper 8-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_percentile": 0.038927091786,
+        "referenced_works": [
+          "W0",
+          "W2",
+          "W8"
+        ],
+        "author_h_index_median": 17,
+        "author_h_index_max": 26,
+        "source_h_index": 51
+      },
+      {
+        "title": "Paper 8-4",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.280689352392,
+        "referenced_works": [
+          "W7"
+        ],
+        "semantic_similarity": -0.724100542182,
+        "author_h_index_max": 8,
+        "source_h_index": 52,
+        "source_2yr_mean_citedness": 3.474070839342
+      },
+      {
+        "title": "Paper 8-5",
+        "resolution_status": "unresolved",
+        "referenced_works": [
+          "W8",
+          "W10"
+        ],
+        "source_h_index": 41
+      },
+      {
+        "title": "Paper 8-6",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.778434075537,
+        "referenced_works": [
+          "W5",
+          "W7"
+        ],
+        "semantic_similarity": 0.436398878048,
+        "is_influential_citation": true,
+        "author_h_index_median": 5,
+        "author_h_index_max": 47
+      },
+      {
+        "title": "Paper 8-7",
+        "resolution_status": "unresolved",
+        "fwci": 0.0,
+        "citation_percentile": 0.143028736875,
+        "referenced_works": [
+          "W1",
+          "W4",
+          "W6",
+          "W7"
+        ],
+        "semantic_similarity": 0.626634112859,
+        "author_h_index_max": 9,
+        "source_2yr_mean_citedness": 0.311188455412
+      },
+      {
+        "title": "Paper 8-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "fwci": 0.0,
+        "referenced_works": [
+          "W0",
+          "W3",
+          "W5",
+          "W10"
+        ],
+        "semantic_similarity": -0.700642524513,
+        "source_h_index": 22,
+        "source_2yr_mean_citedness": 6.355393829883
+      },
+      {
+        "title": "Paper 8-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 0,
+        "fwci": 0.0,
+        "citation_percentile": 0.512302049444,
+        "referenced_works": [
+          "W9"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 13,
+        "source_h_index": 15,
+        "source_2yr_mean_citedness": 9.530322538531
+      },
+      {
+        "title": "Paper 8-10",
+        "resolution_status": "unresolved",
+        "openalex_id": "W10",
+        "fwci": 2.0,
+        "citation_percentile": 0.493019628498,
+        "referenced_works": [
+          "W2"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 5,
+        "author_h_index_max": 12,
+        "source_h_index": 46,
+        "source_2yr_mean_citedness": 6.449122083808
+      },
+      {
+        "title": "Paper 8-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "referenced_works": [
+          "W3"
+        ],
+        "semantic_similarity": 0.879572353437,
+        "is_influential_citation": true,
+        "author_h_index_max": 17,
+        "source_h_index": 7,
+        "source_2yr_mean_citedness": 1.624429591194
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 8-6",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 77.7,
+        "evidence_coverage": 71.0,
+        "field_impact_score": 0.778434075537,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.718199439024,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.644341666667,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 8-9",
+        "local_in_degree": 2,
+        "local_pagerank": 0.45410935588,
+        "local_connectivity": 3,
+        "priority_score": 65.5,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.512302049444,
+        "local_network_score": 0.694444444444,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.611111111111
+      },
+      {
+        "title": "Paper 8-5",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 55.6,
+        "evidence_coverage": 4.0,
+        "field_impact_score": null,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.555555555556
+      },
+      {
+        "title": "Paper 8-11",
+        "local_in_degree": 0,
+        "local_pagerank": 0.033892644056,
+        "local_connectivity": 1,
+        "priority_score": 53.4,
+        "evidence_coverage": 64.0,
+        "field_impact_score": null,
+        "local_network_score": 0.0,
+        "semantic_relevance_score": 0.939786176718,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.166666666667
+      },
+      {
+        "title": "Paper 8-0",
+        "local_in_degree": 2,
+        "local_pagerank": 0.109739879851,
+        "local_connectivity": 4,
+        "priority_score": 47.5,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.472471165053,
+        "local_network_score": 0.694444444444,
+        "semantic_relevance_score": 0.433930788637,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.629495238095,
+        "source_impact_score": 0.333333333333
+      },
+      {
+        "title": "Paper 8-10",
+        "local_in_degree": 2,
+        "local_pagerank": 0.102644646786,
+        "local_connectivity": 2,
+        "priority_score": 41.8,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.493019628498,
+        "local_network_score": 0.444444444444,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.365555952381,
+        "source_impact_score": 0.805555555556
+      },
+      {
+        "title": "Paper 8-7",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 41.7,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.143028736875,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.813317056429,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.0
+      },
+      {
+        "title": "Paper 8-8",
+        "local_in_degree": 2,
+        "local_pagerank": 0.121854076465,
+        "local_connectivity": 5,
+        "priority_score": 39.6,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.214285714286,
+        "local_network_score": 0.833333333333,
+        "semantic_relevance_score": 0.149678737744,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.555555555556
+      },
+      {
+        "title": "Paper 8-3",
+        "local_in_degree": 2,
+        "local_pagerank": 0.097227018477,
+        "local_connectivity": 4,
+        "priority_score": 37.9,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.038927091786,
+        "local_network_score": 0.583333333333,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": 0.888485714286,
+        "source_impact_score": 0.888888888889
+      },
+      {
+        "title": "Paper 8-1",
+        "local_in_degree": 1,
+        "local_pagerank": 0.080532378486,
+        "local_connectivity": 3,
+        "priority_score": 31.9,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.642857142857,
+        "local_network_score": 0.25,
+        "semantic_relevance_score": 0.157794118913,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.334542857143,
+        "source_impact_score": 0.111111111111
+      },
+      {
+        "title": "Paper 8-2",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 30.0,
+        "evidence_coverage": 34.0,
+        "field_impact_score": 0.284349183809,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.416666666667
+      },
+      {
+        "title": "Paper 8-4",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 25.2,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.280689352392,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.137949728909,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.75
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 9-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "citation_count": 100,
+        "fwci": 0.0,
+        "referenced_works": [
+          "W4",
+          "W11"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 9,
+        "author_h_index_max": 2,
+        "source_h_index": 52,
+        "source_2yr_mean_citedness": 3.361164205385
+      },
+      {
+        "title": "Paper 9-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.6048928057,
+        "referenced_works": [
+          "W6"
+        ],
+        "semantic_similarity": -0.059808467308,
+        "is_influential_citation": true,
+        "author_h_index_median": 20
+      },
+      {
+        "title": "Paper 9-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.75954457224,
+        "referenced_works": [
+          "W7",
+          "W9"
+        ],
+        "source_h_index": 3,
+        "source_2yr_mean_citedness": 3.831734274318
+      },
+      {
+        "title": "Paper 9-3",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.531883549998,
+        "referenced_works": [
+          "W4",
+          "W5",
+          "W7"
+        ],
+        "author_h_index_max": 43,
+        "source_h_index": 34
+      },
+      {
+        "title": "Paper 9-4",
+        "resolution_status": "unresolved",
+        "citation_count": 100,
+        "citation_percentile": 0.037376192615,
+        "semantic_similarity": -0.014342791503,
+        "is_influential_citation": true,
+        "source_2yr_mean_citedness": 3.165811095556
+      },
+      {
+        "title": "Paper 9-5",
+        "resolution_status": "unresolved",
+        "openalex_id": "W5",
+        "fwci": 0.5,
+        "citation_percentile": 0.092142251126,
+        "referenced_works": [
+          "W3",
+          "W8",
+          "W9"
+        ],
+        "semantic_similarity": 0.248048157504,
+        "is_influential_citation": false,
+        "author_h_index_max": 17,
+        "source_h_index": 42
+      },
+      {
+        "title": "Paper 9-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "citation_count": 100,
+        "fwci": 0.0,
+        "citation_percentile": 0.006289445879,
+        "referenced_works": [
+          "W4",
+          "W11"
+        ],
+        "semantic_similarity": -0.750800694064,
+        "author_h_index_median": 9,
+        "source_h_index": 52,
+        "source_2yr_mean_citedness": 7.362236173623
+      },
+      {
+        "title": "Paper 9-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "fwci": 2.0,
+        "referenced_works": [
+          "W2"
+        ],
+        "author_h_index_median": 1,
+        "author_h_index_max": 7
+      },
+      {
+        "title": "Paper 9-8",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "citation_percentile": 0.459199136292,
+        "referenced_works": [
+          "W2",
+          "W8",
+          "W10"
+        ],
+        "author_h_index_median": 0,
+        "source_h_index": 41,
+        "source_2yr_mean_citedness": 2.926162596474
+      },
+      {
+        "title": "Paper 9-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 5,
+        "referenced_works": [
+          "W1",
+          "W2"
+        ],
+        "semantic_similarity": -0.189747925045,
+        "is_influential_citation": false,
+        "author_h_index_median": 18,
+        "source_h_index": 20,
+        "source_2yr_mean_citedness": 7.123830679091
+      },
+      {
+        "title": "Paper 9-10",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "citation_percentile": 0.146339108545,
+        "referenced_works": [
+          "W5",
+          "W9",
+          "W11"
+        ],
+        "semantic_similarity": 0.97517608547,
+        "is_influential_citation": true,
+        "author_h_index_median": 19,
+        "source_2yr_mean_citedness": 0.968435979865
+      },
+      {
+        "title": "Paper 9-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "citation_count": 100,
+        "fwci": 0.5,
+        "citation_percentile": 0.785825958437,
+        "semantic_similarity": -0.58587864487,
+        "is_influential_citation": true,
+        "author_h_index_max": 22,
+        "source_h_index": 35
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 9-2",
+        "local_in_degree": 2,
+        "local_pagerank": 0.217439267232,
+        "local_connectivity": 4,
+        "priority_score": 80.2,
+        "evidence_coverage": 59.0,
+        "field_impact_score": 0.75954457224,
+        "local_network_score": 0.928571428571,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.333333333333
+      },
+      {
+        "title": "Paper 9-7",
+        "local_in_degree": 1,
+        "local_pagerank": 0.130196890284,
+        "local_connectivity": 2,
+        "priority_score": 71.6,
+        "evidence_coverage": 61.0,
+        "field_impact_score": 1.0,
+        "local_network_score": 0.5,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": 0.199191666667,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 9-11",
+        "local_in_degree": 2,
+        "local_pagerank": 0.179164849234,
+        "local_connectivity": 2,
+        "priority_score": 62.7,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.785825958437,
+        "local_network_score": 0.738095238095,
+        "semantic_relevance_score": 0.207060677565,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.428571428571
+      },
+      {
+        "title": "Paper 9-10",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 56.6,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.146339108545,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.987588042735,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.0
+      },
+      {
+        "title": "Paper 9-1",
+        "local_in_degree": 1,
+        "local_pagerank": 0.106770685567,
+        "local_connectivity": 2,
+        "priority_score": 55.6,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.6048928057,
+        "local_network_score": 0.404761904762,
+        "semantic_relevance_score": 0.470095766346,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": null
+      },
+      {
+        "title": "Paper 9-3",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 50.3,
+        "evidence_coverage": 34.0,
+        "field_impact_score": 0.531883549998,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.285714285714
+      },
+      {
+        "title": "Paper 9-8",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 44.9,
+        "evidence_coverage": 34.0,
+        "field_impact_score": 0.459199136292,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.369047619048
+      },
+      {
+        "title": "Paper 9-9",
+        "local_in_degree": 2,
+        "local_pagerank": 0.162315247218,
+        "local_connectivity": 4,
+        "priority_score": 42.1,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.222222222222,
+        "local_network_score": 0.833333333333,
+        "semantic_relevance_score": 0.405126037478,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.488095238095
+      },
+      {
+        "title": "Paper 9-4",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 35.9,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.037376192615,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.492828604249,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.333333333333
+      },
+      {
+        "title": "Paper 9-5",
+        "local_in_degree": 0,
+        "local_pagerank": 0.037786161687,
+        "local_connectivity": 1,
+        "priority_score": 24.5,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.092142251126,
+        "local_network_score": 0.071428571429,
+        "semantic_relevance_score": 0.624024078752,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.714285714286
+      },
+      {
+        "title": "Paper 9-6",
+        "local_in_degree": 1,
+        "local_pagerank": 0.12854073709,
+        "local_connectivity": 2,
+        "priority_score": 22.0,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.006289445879,
+        "local_network_score": 0.452380952381,
+        "semantic_relevance_score": 0.124599652968,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.964285714286
+      },
+      {
+        "title": "Paper 9-0",
+        "local_in_degree": 0,
+        "local_pagerank": 0.037786161687,
+        "local_connectivity": 1,
+        "priority_score": 11.1,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.071428571429,
+        "local_network_score": 0.071428571429,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.254041666667,
+        "source_impact_score": 0.714285714286
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 10-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "fwci": 0.5,
+        "citation_percentile": 0.281793520589,
+        "referenced_works": [
+          "W1",
+          "W4"
+        ],
+        "semantic_similarity": 0.24190743268,
+        "is_influential_citation": false,
+        "author_h_index_median": 18,
+        "source_2yr_mean_citedness": 9.599262646931
+      },
+      {
+        "title": "Paper 10-1",
+        "resolution_status": "unresolved",
+        "openalex_id": "W1",
+        "referenced_works": [
+          "W0",
+          "W9"
+        ],
+        "semantic_similarity": -0.614467958327,
+        "author_h_index_median": 11,
+        "author_h_index_max": 2,
+        "source_h_index": 55,
+        "source_2yr_mean_citedness": 0.935200859584
+      },
+      {
+        "title": "Paper 10-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "referenced_works": [
+          "W5",
+          "W8",
+          "W10"
+        ],
+        "semantic_similarity": -0.998592606301,
+        "author_h_index_median": 2,
+        "author_h_index_max": 27
+      },
+      {
+        "title": "Paper 10-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_count": 0,
+        "citation_percentile": 0.365883192339,
+        "referenced_works": [
+          "W6",
+          "W8",
+          "W10"
+        ],
+        "semantic_similarity": 0.35038370681,
+        "is_influential_citation": true,
+        "author_h_index_median": 24,
+        "source_h_index": 56
+      },
+      {
+        "title": "Paper 10-4",
+        "resolution_status": "unresolved",
+        "openalex_id": "W4",
+        "citation_count": 0,
+        "fwci": 0.5,
+        "citation_percentile": 0.901763390027,
+        "referenced_works": [
+          "W0",
+          "W2",
+          "W7"
+        ],
+        "semantic_similarity": 0.27276917014,
+        "is_influential_citation": true,
+        "source_h_index": 26,
+        "source_2yr_mean_citedness": 7.462772134333
+      },
+      {
+        "title": "Paper 10-5",
+        "resolution_status": "unresolved",
+        "openalex_id": "W5",
+        "citation_count": 5,
+        "fwci": 0.5,
+        "citation_percentile": 0.830546330255,
+        "referenced_works": [
+          "W3"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 9,
+        "source_h_index": 41,
+        "source_2yr_mean_citedness": 2.10658252061
+      },
+      {
+        "title": "Paper 10-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "citation_count": 0,
+        "fwci": 2.0,
+        "citation_percentile": 0.839904593387,
+        "referenced_works": [
+          "W9",
+          "W11"
+        ],
+        "is_influential_citation": true,
+        "source_2yr_mean_citedness": 7.922824221286
+      },
+      {
+        "title": "Paper 10-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W1",
+          "W3",
+          "W6",
+          "W9"
+        ],
+        "semantic_similarity": -0.05096855428,
+        "author_h_index_median": 23,
+        "source_h_index": 23,
+        "source_2yr_mean_citedness": 4.630624664915
+      },
+      {
+        "title": "Paper 10-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "citation_count": 0,
+        "fwci": 2.0,
+        "citation_percentile": 0.625392359877,
+        "referenced_works": [
+          "W7"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_max": 21,
+        "source_2yr_mean_citedness": 9.897780675191
+      },
+      {
+        "title": "Paper 10-9",
+        "resolution_status": "unresolved",
+        "openalex_id": "W9",
+        "citation_count": 5,
+        "citation_percentile": 0.197205129625,
+        "referenced_works": [
+          "W9",
+          "W11"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 1,
+        "author_h_index_max": 2,
+        "source_h_index": 34
+      },
+      {
+        "title": "Paper 10-10",
+        "resolution_status": "unresolved",
+        "openalex_id": "W10",
+        "citation_percentile": 0.699101060658,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W6",
+          "W9",
+          "W10",
+          "W11"
+        ],
+        "semantic_similarity": 0.758048976091,
+        "is_influential_citation": true,
+        "author_h_index_median": 22,
+        "author_h_index_max": 43,
+        "source_h_index": 19,
+        "source_2yr_mean_citedness": 7.866895134312
+      },
+      {
+        "title": "Paper 10-11",
+        "resolution_status": "unresolved",
+        "citation_count": 0,
+        "fwci": 2.0,
+        "citation_percentile": 0.887374132073,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W7"
+        ],
+        "semantic_similarity": -0.219781430376,
+        "author_h_index_median": 17,
+        "author_h_index_max": 41,
+        "source_2yr_mean_citedness": 3.882614940978
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 10-10",
+        "local_in_degree": 3,
+        "local_pagerank": 0.038908233755,
+        "local_connectivity": 8,
+        "priority_score": 77.2,
+        "evidence_coverage": 100.0,
+        "field_impact_score": 0.699101060658,
+        "local_network_score": 0.716666666667,
+        "semantic_relevance_score": 0.879024488046,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.847575,
+        "source_impact_score": 0.3125
+      },
+      {
+        "title": "Paper 10-6",
+        "local_in_degree": 3,
+        "local_pagerank": 0.04304584047,
+        "local_connectivity": 4,
+        "priority_score": 75.3,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.839904593387,
+        "local_network_score": 0.55,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.75
+      },
+      {
+        "title": "Paper 10-4",
+        "local_in_degree": 1,
+        "local_pagerank": 0.03635500938,
+        "local_connectivity": 4,
+        "priority_score": 64.3,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.901763390027,
+        "local_network_score": 0.233333333333,
+        "semantic_relevance_score": 0.63638458507,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.416666666667
+      },
+      {
+        "title": "Paper 10-11",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 63.2,
+        "evidence_coverage": 65.0,
+        "field_impact_score": 0.887374132073,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.390109284812,
+        "influential_citation_score": null,
+        "author_impact_score": 0.61709,
+        "source_impact_score": 0.25
+      },
+      {
+        "title": "Paper 10-3",
+        "local_in_degree": 2,
+        "local_pagerank": 0.041912102421,
+        "local_connectivity": 5,
+        "priority_score": 57.8,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.365883192339,
+        "local_network_score": 0.5,
+        "semantic_relevance_score": 0.675191853405,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 1.0
+      },
+      {
+        "title": "Paper 10-8",
+        "local_in_degree": 2,
+        "local_pagerank": 0.032293784087,
+        "local_connectivity": 3,
+        "priority_score": 55.9,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.625392359877,
+        "local_network_score": 0.233333333333,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 1.0
+      },
+      {
+        "title": "Paper 10-5",
+        "local_in_degree": 1,
+        "local_pagerank": 0.020418605659,
+        "local_connectivity": 2,
+        "priority_score": 54.1,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.830546330255,
+        "local_network_score": 0.033333333333,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.395833333333
+      },
+      {
+        "title": "Paper 10-0",
+        "local_in_degree": 3,
+        "local_pagerank": 0.053454795048,
+        "local_connectivity": 5,
+        "priority_score": 48.3,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.281793520589,
+        "local_network_score": 0.716666666667,
+        "semantic_relevance_score": 0.62095371634,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.875
+      },
+      {
+        "title": "Paper 10-7",
+        "local_in_degree": 2,
+        "local_pagerank": 0.051386983861,
+        "local_connectivity": 6,
+        "priority_score": 45.0,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.285714285714,
+        "local_network_score": 0.65,
+        "semantic_relevance_score": 0.47451572286,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.270833333333
+      },
+      {
+        "title": "Paper 10-1",
+        "local_in_degree": 3,
+        "local_pagerank": 0.053889307787,
+        "local_connectivity": 5,
+        "priority_score": 44.7,
+        "evidence_coverage": 60.0,
+        "field_impact_score": null,
+        "local_network_score": 0.75,
+        "semantic_relevance_score": 0.192766020837,
+        "influential_citation_score": null,
+        "author_impact_score": 0.2676675,
+        "source_impact_score": 0.416666666667
+      },
+      {
+        "title": "Paper 10-9",
+        "local_in_degree": 5,
+        "local_pagerank": 0.604398251975,
+        "local_connectivity": 6,
+        "priority_score": 42.5,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.197205129625,
+        "local_network_score": 0.95,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.03903,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 10-2",
+        "local_in_degree": 1,
+        "local_pagerank": 0.023937085556,
+        "local_connectivity": 4,
+        "priority_score": 17.0,
+        "evidence_coverage": 86.0,
+        "field_impact_score": 0.285714285714,
+        "local_network_score": 0.166666666667,
+        "semantic_relevance_score": 0.00070369685,
+        "influential_citation_score": null,
+        "author_impact_score": 0.3103925,
+        "source_impact_score": null
+      }
+    ]
+  },
+  {
+    "input": [
+      {
+        "title": "Paper 11-0",
+        "resolution_status": "unresolved",
+        "openalex_id": "W0",
+        "fwci": 2.0,
+        "citation_percentile": 0.085491806782,
+        "referenced_works": [
+          "W8",
+          "W11"
+        ],
+        "is_influential_citation": true,
+        "author_h_index_median": 21,
+        "author_h_index_max": 29,
+        "source_h_index": 38,
+        "source_2yr_mean_citedness": 8.16292199442
+      },
+      {
+        "title": "Paper 11-1",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W2"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_max": 9,
+        "source_h_index": 20,
+        "source_2yr_mean_citedness": 2.267917091146
+      },
+      {
+        "title": "Paper 11-2",
+        "resolution_status": "unresolved",
+        "openalex_id": "W2",
+        "fwci": 0.5,
+        "referenced_works": [
+          "W1",
+          "W7"
+        ],
+        "semantic_similarity": 0.735892423039,
+        "author_h_index_median": 10,
+        "source_h_index": 19,
+        "source_2yr_mean_citedness": 0.721499120161
+      },
+      {
+        "title": "Paper 11-3",
+        "resolution_status": "unresolved",
+        "openalex_id": "W3",
+        "citation_percentile": 0.425494019723,
+        "referenced_works": [
+          "W0",
+          "W6"
+        ],
+        "semantic_similarity": 0.257089673683,
+        "is_influential_citation": false,
+        "author_h_index_max": 39,
+        "source_h_index": 69,
+        "source_2yr_mean_citedness": 7.355118009112
+      },
+      {
+        "title": "Paper 11-4",
+        "resolution_status": "unresolved",
+        "fwci": 2.0,
+        "referenced_works": [
+          "W0",
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "semantic_similarity": -0.078199435525,
+        "is_influential_citation": true,
+        "author_h_index_median": 3,
+        "author_h_index_max": 44,
+        "source_h_index": 24,
+        "source_2yr_mean_citedness": 6.864714905121
+      },
+      {
+        "title": "Paper 11-5",
+        "resolution_status": "unresolved",
+        "fwci": 0.5,
+        "citation_percentile": 0.428420160984,
+        "referenced_works": [
+          "W7"
+        ],
+        "semantic_similarity": 0.267041279143,
+        "is_influential_citation": true,
+        "author_h_index_median": 2,
+        "author_h_index_max": 14,
+        "source_h_index": 17
+      },
+      {
+        "title": "Paper 11-6",
+        "resolution_status": "unresolved",
+        "openalex_id": "W6",
+        "citation_count": 5,
+        "citation_percentile": 0.180311983858,
+        "referenced_works": [
+          "W7"
+        ],
+        "semantic_similarity": -0.189101209367,
+        "author_h_index_median": 18,
+        "author_h_index_max": 32,
+        "source_2yr_mean_citedness": 7.354085616153
+      },
+      {
+        "title": "Paper 11-7",
+        "resolution_status": "unresolved",
+        "openalex_id": "W7",
+        "citation_count": 5,
+        "fwci": 0.0,
+        "citation_percentile": 0.263423460531,
+        "referenced_works": [
+          "W7",
+          "W9"
+        ],
+        "semantic_similarity": 0.743071423407,
+        "is_influential_citation": false,
+        "author_h_index_median": 22,
+        "source_h_index": 4,
+        "source_2yr_mean_citedness": 2.82449303095
+      },
+      {
+        "title": "Paper 11-8",
+        "resolution_status": "unresolved",
+        "openalex_id": "W8",
+        "citation_count": 0,
+        "fwci": 0.0,
+        "citation_percentile": 0.110518025032,
+        "referenced_works": [
+          "W0",
+          "W4"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 13,
+        "author_h_index_max": 12,
+        "source_h_index": 31
+      },
+      {
+        "title": "Paper 11-9",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "citation_percentile": 0.238330927967,
+        "referenced_works": [
+          "W4",
+          "W6",
+          "W8"
+        ],
+        "semantic_similarity": 0.898249266174,
+        "is_influential_citation": false,
+        "author_h_index_max": 10,
+        "source_h_index": 17,
+        "source_2yr_mean_citedness": 9.984978758931
+      },
+      {
+        "title": "Paper 11-10",
+        "resolution_status": "unresolved",
+        "citation_count": 5,
+        "referenced_works": [
+          "W8"
+        ],
+        "is_influential_citation": false,
+        "author_h_index_median": 7,
+        "author_h_index_max": 44,
+        "source_h_index": 44
+      },
+      {
+        "title": "Paper 11-11",
+        "resolution_status": "unresolved",
+        "openalex_id": "W11",
+        "referenced_works": [
+          "W10"
+        ],
+        "semantic_similarity": 0.564264587967,
+        "is_influential_citation": true,
+        "author_h_index_median": 4,
+        "source_h_index": 25,
+        "source_2yr_mean_citedness": 3.93536227435
+      }
+    ],
+    "expected": [
+      {
+        "title": "Paper 11-4",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 71.6,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.916666666667,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.460900282237,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.44211875,
+        "source_impact_score": 0.5
+      },
+      {
+        "title": "Paper 11-11",
+        "local_in_degree": 1,
+        "local_pagerank": 0.077531667745,
+        "local_connectivity": 1,
+        "priority_score": 64.4,
+        "evidence_coverage": 64.0,
+        "field_impact_score": null,
+        "local_network_score": 0.388888888889,
+        "semantic_relevance_score": 0.782132293983,
+        "influential_citation_score": 1.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.4875
+      },
+      {
+        "title": "Paper 11-7",
+        "local_in_degree": 3,
+        "local_pagerank": 0.629444434672,
+        "local_connectivity": 4,
+        "priority_score": 58.0,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.263423460531,
+        "local_network_score": 0.972222222222,
+        "semantic_relevance_score": 0.871535711704,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.125
+      },
+      {
+        "title": "Paper 11-0",
+        "local_in_degree": 2,
+        "local_pagerank": 0.109854159026,
+        "local_connectivity": 4,
+        "priority_score": 55.8,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.085491806782,
+        "local_network_score": 0.861111111111,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.7286375,
+        "source_impact_score": 0.8375
+      },
+      {
+        "title": "Paper 11-5",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 53.6,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.428420160984,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.633520639572,
+        "influential_citation_score": 1.0,
+        "author_impact_score": 0.1463625,
+        "source_impact_score": 0.15
+      },
+      {
+        "title": "Paper 11-10",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 51.8,
+        "evidence_coverage": 50.0,
+        "field_impact_score": 0.625,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.59454375,
+        "source_impact_score": 0.9
+      },
+      {
+        "title": "Paper 11-9",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 48.1,
+        "evidence_coverage": 69.0,
+        "field_impact_score": 0.238330927967,
+        "local_network_score": null,
+        "semantic_relevance_score": 0.949124633087,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.575
+      },
+      {
+        "title": "Paper 11-2",
+        "local_in_degree": 0,
+        "local_pagerank": 0.030843217643,
+        "local_connectivity": 1,
+        "priority_score": 46.9,
+        "evidence_coverage": 84.0,
+        "field_impact_score": 0.5,
+        "local_network_score": 0.083333333333,
+        "semantic_relevance_score": 0.86794621152,
+        "influential_citation_score": null,
+        "author_impact_score": null,
+        "source_impact_score": 0.15
+      },
+      {
+        "title": "Paper 11-3",
+        "local_in_degree": 0,
+        "local_pagerank": 0.030843217643,
+        "local_connectivity": 2,
+        "priority_score": 39.9,
+        "evidence_coverage": 94.0,
+        "field_impact_score": 0.425494019723,
+        "local_network_score": 0.222222222222,
+        "semantic_relevance_score": 0.628544836841,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.875
+      },
+      {
+        "title": "Paper 11-6",
+        "local_in_degree": 1,
+        "local_pagerank": 0.043951635526,
+        "local_connectivity": 2,
+        "priority_score": 37.1,
+        "evidence_coverage": 90.0,
+        "field_impact_score": 0.180311983858,
+        "local_network_score": 0.444444444444,
+        "semantic_relevance_score": 0.405449395316,
+        "influential_citation_score": null,
+        "author_impact_score": 0.7012125,
+        "source_impact_score": 0.625
+      },
+      {
+        "title": "Paper 11-1",
+        "local_in_degree": null,
+        "local_pagerank": null,
+        "local_connectivity": null,
+        "priority_score": 36.5,
+        "evidence_coverage": 44.0,
+        "field_impact_score": 0.5,
+        "local_network_score": null,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": null,
+        "source_impact_score": 0.2625
+      },
+      {
+        "title": "Paper 11-8",
+        "local_in_degree": 1,
+        "local_pagerank": 0.077531667745,
+        "local_connectivity": 2,
+        "priority_score": 29.6,
+        "evidence_coverage": 75.0,
+        "field_impact_score": 0.110518025032,
+        "local_network_score": 0.527777777778,
+        "semantic_relevance_score": null,
+        "influential_citation_score": 0.0,
+        "author_impact_score": 0.4786375,
+        "source_impact_score": 0.7
+      }
+    ]
+  }
+]

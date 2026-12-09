@@ -1,8 +1,17 @@
 # NextRead
 
-**[操作 Demo](DEMO.md)** · **[安裝與啟動](#windows-安裝與啟動)** · **[計分方式](#scoring-methodology)**
+**[直接使用網頁版](https://eyeyesight.github.io/NextRead/)** · **[GROBID 本機版](#grobid-local)** · **[計分方式](#scoring-methodology)** · **[操作 Demo](DEMO.md)**
 
-NextRead 是在本機執行的 Streamlit 工具。輸入論文 DOI 或標題後，它會從 Crossref 取得出版者提交的參考文獻清單，補上學術指標，並建議閱讀順序。也可以上傳 PDF，抽取參考文獻或局部比對清單。**Docker 不是必備**：不安裝也能取得閱讀建議；若希望從 PDF 盡量擷取完整清單，建議使用透過 Docker 執行的 GROBID。自動抽取的結果仍須與原文核對。
+NextRead 在同一個 repository 提供兩種使用方式：
+
+| 版本 | 適合情境 | 安裝需求 |
+| --- | --- | --- |
+| **[網頁版](https://eyeyesight.github.io/NextRead/)** | DOI／標題查詢、基本 PDF 文字解析、閱讀排序與匯出 | 直接開網址，免登入、免安裝；自行輸入個人 API Key |
+| **GROBID 本機版** | 希望從 PDF 盡量抽取完整參考文獻，處理較複雜的排版 | 安裝 Python、專案套件與 Docker；執行 GROBID 容器及本機介面 |
+
+網頁版採 React＋GitHub Pages，沒有分析伺服器。PDF 與自行載入的 SJR CSV 留在瀏覽器；書目查詢直接傳給資料服務。API Key 只保存在目前頁面的記憶體，不寫入 GitHub、網址、瀏覽器儲存空間或匯出檔，重新整理後須重填。外部 API 仍有授權與額度限制。版本差異與發布方式見 [網頁版說明](docs/online-deployment.md)。
+
+輸入論文 DOI 或標題後，NextRead 會從 Crossref 取得出版者提交的參考文獻清單，補上學術指標，並建議閱讀順序。也可以選擇 PDF，抽取參考文獻或局部比對清單。**一般使用從網頁版開始，只有使用 GROBID 才需要 Docker。** 基本解析與 GROBID 的結果都須與原文核對。本機版保留原有的免 GROBID 流程。
 
 Reading Priority 回答一個具體問題：
 
@@ -20,11 +29,11 @@ Reading Priority 回答一個具體問題：
 - 使用 Semantic Scholar 判斷原始論文對每篇參考文獻的引用是否具有影響力
 - 根據可取得的證據，計算 0–100 的 Reading Priority 和 Evidence Coverage
 - 提供欄位篩選、文獻細節、CSV 與 JSON 匯出
-- 將 API 回應快取於本機 SQLite
+- 本機版將 API 回應快取於 SQLite；網頁版只在單次分析中於記憶體去除重複查詢
 
 ## 專案定位與平台支援
 
-NextRead 目前須從原始碼執行，尚未提供 Windows 安裝程式或單一執行檔。初次使用需要安裝 Python 與專案依賴套件；只有選用 GROBID 解析 PDF 時才需要 Docker。
+網頁版可直接用現代瀏覽器使用，不需下載 repository。以下平台說明適用於 GROBID 本機版：目前須從原始碼執行，尚未提供安裝程式或單一執行檔，需要 Python 與專案依賴套件；選用 GROBID 解析 PDF 時需要 Docker。
 
 | 平台 | 支援狀態 |
 |---|---|
@@ -34,7 +43,11 @@ NextRead 目前須從原始碼執行，尚未提供 Windows 安裝程式或單�
 
 macOS 與 Linux 僅提供 best-effort 支援，尚未承諾持續維護各平台差異。如遇到平台特有問題，歡迎提出 issue 或 pull request。
 
-## Windows 安裝與啟動
+<a id="grobid-local"></a>
+
+## GROBID 本機版：Windows 安裝與啟動
+
+若只需一般閱讀建議，先使用[網頁版](https://eyeyesight.github.io/NextRead/)。以下安裝步驟適用於需要 GROBID 的使用者。Docker 執行的是 GROBID 解析服務；NextRead 的 Streamlit 介面仍由 Python 啟動，並非只裝 Docker 就能執行整套工具。
 
 需要先安裝：
 

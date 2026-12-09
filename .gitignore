@@ -1,4 +1,9 @@
 .env
+.env.*
+!.env.example
+node_modules/
+web/dist/
+.streamlit/secrets.toml
 .venv/
 local-only/
 __pycache__/
