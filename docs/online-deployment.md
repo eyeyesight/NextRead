@@ -38,6 +38,10 @@ Semantic Scholar 網頁版使用逐筆 GET，避免批次 POST 的瀏覽器 CORS
 
 ## 開發與測試
 
+網頁視覺規範見 [`web/DESIGN.md`](../web/DESIGN.md)。介面延續 PX Route Workspace 的深綠與暖白風格，支援手機版、深淺色切換、可展開的資料服務設定，以及每頁 25 筆的文獻清單；匯出仍包含全部結果。主題只影響目前頁面，不另存 API Key。
+
+PDF 使用 PDF.js 的相容版本，避免依賴尚未普遍支援的陣列編碼 API。解析器與 Worker 都只在選擇 PDF 時載入。`web/tests/pdf.test.js` 使用專門製作的虛構 PDF 驗證實際文字抽取、編號書目切分、檔案限制與取消。
+
 需要 Node.js 22.13 以上（建議 24）；網站使用者不需要 Node.js。
 
 ```powershell
