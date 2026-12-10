@@ -17,7 +17,8 @@
     --accent: #b8323d;
     --accent-soft: #f0f2f6;
     --coral: #b8323d;
-    --primary: #ff4b4b;
+    --primary: var(--accent);
+    --on-primary: #ffffff;
     --focus: #2563eb;
     --error: #a52632;
     --error-bg: #fff0f1;
@@ -39,7 +40,8 @@
     --accent: #ff8c93;
     --accent-soft: #262730;
     --coral: #ff8c93;
-    --primary: #ff4b4b;
+    --primary: var(--accent);
+    --on-primary: #161b22;
     --focus: #93b4ff;
     --error: #ffadb4;
     --error-bg: #372026;
@@ -75,8 +77,7 @@
   .app-shell { min-block-size: 100dvh; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-size: 1.3rem; font-weight: 750; letter-spacing: -.04em; }
   .brand:hover { color: var(--ink); }
-  .brand-mark { display: grid; place-items: center; inline-size: 44px; block-size: 46px; border-radius: 12px; background: #2563eb; color: #fff; }
-  .brand-mark .icon { inline-size: 26px; block-size: 26px; }
+  .brand-mark { display: block; inline-size: 44px; block-size: 44px; }
   .app-content { min-inline-size: 0; }
   .topbar { min-block-size: 72px; padding: 12px max(48px, calc((100% - 1384px) / 2)); flex-wrap: wrap; border-block-end: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -140,8 +141,8 @@
   .submit-row strong { display: block; font-size: .875rem; }
   .submit-row span { display: block; font-size: .75rem; color: var(--muted); margin-block-start: 4px; }
   .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-block-size: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; font-size: .875rem; font-weight: 650; text-decoration: none; background: var(--surface); color: var(--ink); }
-  .primary { background: var(--primary); color: #161b22; border-color: var(--primary); padding-inline: 22px; }
-  .primary:hover:not(:disabled) { background: #ff6b6b; border-color: #ff6b6b; }
+  .primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); padding-inline: 22px; }
+  .primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary), var(--ink) 12%); border-color: var(--primary); }
   .secondary:hover:not(:disabled) { background: var(--accent-soft); color: var(--ink); border-color: var(--control-line); }
   .evidence-notes { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; }
   .evidence-heading>.eyebrow { color: var(--muted); }
@@ -172,15 +173,17 @@
   .check input { inline-size: 18px; block-size: 18px; accent-color: var(--accent); margin: 0; }
   .check span { font-size: .75rem; font-weight: 400; color: var(--muted); }
   .service>.small { font-size: .8125rem; }
-  .service-note { display: block; font-size: .75rem; color: var(--muted); border-inline-start: 2px solid var(--accent); padding-inline-start: 10px; margin-block-start: 24px; }
   .key-input { margin-block-start: 18px; }
   .key-input label { font-size: .8125rem; }
   .input-action { display: flex; align-items: center; position: relative; }
-  .input-action input { padding-inline-end: 60px; }
-  .input-action button { position: absolute; inset-inline-end: 5px; padding-inline: 8px; font-size: .75rem; }
+  .input-action input { padding-inline-end: 56px; min-block-size: 48px; }
+  .input-action input:disabled { background: var(--surface-soft); color: var(--muted); border-color: var(--line); cursor: not-allowed; opacity: .65; }
+  .input-action .key-visibility { position: absolute; inset-inline-end: 0; inline-size: 48px; min-block-size: 48px; justify-content: center; padding: 0; color: var(--muted); text-decoration: none; border-radius: 6px; }
   .key-input>a { display: inline-block; font-size: .75rem; padding-block: 8px; }
   .key-policy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-block-start: 1px solid var(--line); padding-block-start: 16px; margin-block-start: 24px; }
-  .key-policy p { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .75rem; max-inline-size: 75ch; }
+  .key-policy p { flex: 1 1 500px; color: var(--muted); font-size: .75rem; }
+  .key-policy p .icon { display: inline-block; vertical-align: middle; margin-inline-end: 8px; }
+  .key-policy button { flex-shrink: 0; }
   .additional-body p { color: var(--muted); font-size: .875rem; margin-block-end: 16px; }
   .additional-body input { max-inline-size: 600px; display: block; margin-block-end: 12px; }
   .additional-body>a { font-size: .875rem; }

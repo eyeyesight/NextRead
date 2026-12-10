@@ -19,7 +19,7 @@ colors:
     muted: "#b5bac5"
     accent: "#ff8c93"
     accent-soft: "#262730"
-  primary: "#ff4b4b"
+  primary: accent
   brand: "#2563eb"
 typography:
   body:
@@ -51,11 +51,11 @@ motion:
 
 ## 設計方向
 
-參考使用者的 [PX Route Workspace](https://eyeyesight.github.io/GoogleMaps_RouteOptimization_PX/) 與指定的 UI Design Reference Directory 流程，保留字級層次、留白與可組合元件。依最新要求改用原本 Streamlit 本機版的白底、灰色表面與紅色重點，沿用 NextRead 藍色識別；單頁網站不設側欄或分頁切換。主要任務是輸入論文、檢查證據、取得閱讀清單。
+參考使用者的 [PX Route Workspace](https://eyeyesight.github.io/GoogleMaps_RouteOptimization_PX/) 與指定的 UI Design Reference Directory 流程，保留字級層次、留白與可組合元件。依最新要求改用原本 Streamlit 本機版的白底、灰色表面與紅色重點，頁首與分頁圖示共用 `assets/nextread-icon.svg` 的藍色雙書本識別；單頁網站不設側欄或分頁切換。主要任務是輸入論文、檢查證據、取得閱讀清單。
 
 ## 色彩
 
-`src/styles.css` 的語意變數對應以上值。紅色小字採較深的 #b8323d，紅色主要按鈕採深色文字，維持可讀對比。深淺色分別指定文字、表面、表單邊界與焦點顏色；不得直接反轉整頁顏色。資料服務、警告及推薦依據均使用文字說明，不單靠顏色。
+`src/styles.css` 的語意變數對應以上值。紅色小字採較深的 #b8323d，主要按鈕與 checkbox 共用 accent 色，淺色模式搭配白字、深色模式搭配深色字，維持可讀對比。深淺色分別指定文字、表面、表單邊界與焦點顏色；不得直接反轉整頁顏色。資料服務、警告及推薦依據均使用文字說明，不單靠顏色。
 
 ## 字體
 
@@ -77,7 +77,7 @@ motion:
 
 ## 元件
 
-參考 [shadcn/ui](https://ui.shadcn.com/docs/components/native-select) 的可組合原生控制項做法，採本專案持有的 `src/ui.jsx` 與 CSS 變數，保留原生 button、input、select、details 語意，未為簡單表單加入整套 Tailwind 或彈窗框架。所有欄位有標籤，顯示 Key 的按鈕有可讀名稱；輸入錯誤顯示在主要表單內。
+參考 [shadcn/ui](https://ui.shadcn.com/docs/components/native-select) 的可組合原生控制項做法，採本專案持有的 `src/ui.jsx` 與 CSS 變數，保留原生 button、input、select、details 語意，未為簡單表單加入整套 Tailwind 或彈窗框架。所有欄位有標籤，Key 顯示切換使用眼睛／斜線眼睛圖示並保留可讀名稱；服務未勾選時，輸入與切換按鈕停用，欄位反灰；重新啟用時預設遮蔽 Key。Key 說明隨可用寬度自然換行，不限制字元寬度；輸入錯誤顯示在主要表單內。
 
 ## 內容與檢查
 
