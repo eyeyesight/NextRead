@@ -4,6 +4,7 @@ import { loadResult, saveResult, clearResult } from './result-storage.js';
 import { parseSjr } from './sjr.js';
 import { csv, download, safeLink } from './export.js';
 import { Button, Icon, ReadingIllustration } from './ui.jsx';
+import brandIcon from '../../assets/nextread-icon.svg';
 
 const REPO = 'https://github.com/eyeyesight/NextRead';
 const LOCAL_GUIDE = `${REPO}#grobid-local`;
@@ -14,13 +15,14 @@ const DIMENSIONS = [
   ['author_impact_score','作者指標',6], ['source_impact_score','發表來源指標',4],
 ];
 
-function KeyInput({ service, label, value, onChange, help }) {
+function KeyInput({ service, label, value, onChange, help, disabled }) {
   const [visible,setVisible] = useState(false);
+  useEffect(() => { if (disabled) setVisible(false); }, [disabled]);
   return <div className="key-input">
     <label htmlFor={`${service}-key`}>{label} API Key <span className="optional">選填</span></label>
     <div className="input-action">
-      <input id={`${service}-key`} name={`${service}-key`} type={visible ? 'text' : 'password'} autoComplete="off" spellCheck={false} value={value} onChange={e => onChange(e.target.value)} placeholder="貼上你自己的 Key…" maxLength={500} />
-      <button type="button" className="text-button" aria-label={`${visible ? '隱藏' : '顯示'} ${label} Key`} aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? '隱藏' : '顯示'}</button>
+      <input id={`${service}-key`} name={`${service}-key`} type={visible ? 'text' : 'password'} disabled={disabled} autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} value={value} onChange={e => onChange(e.target.value)} placeholder="貼上你自己的 Key…" maxLength={500} />
+      <button type="button" className="text-button key-visibility" disabled={disabled} aria-controls={`${service}-key`} aria-label={`${visible ? '隱藏' : '顯示'} ${label} Key`} aria-pressed={visible} onClick={() => setVisible(!visible)}><Icon name={visible ? 'eye-off' : 'eye'}/></button>
     </div>
     <a href={help} target="_blank" rel="noreferrer">取得 {label} Key ↗</a>
   </div>;
@@ -151,10 +153,10 @@ export default function App() {
   return <div className="app-shell">
     <a className="skip" href="#analyze">跳至分析表單</a>
     <div className="app-content">
-      <header className="topbar"><a className="brand" href="#top" translate="no"><span className="brand-mark"><Icon name="book"/></span>NextRead</a><nav aria-label="網站操作"><a className="secondary" href={LOCAL_GUIDE} target="_blank" rel="noreferrer">本機版安裝指引 <Icon name="external"/></a><Button onClick={()=>setDark(!dark)} aria-label={dark ? '切換淺色模式' : '切換深色模式'}><Icon name={dark ? 'sun' : 'moon'}/><span>{dark ? '淺色' : '深色'}</span></Button><a className="secondary" href={REPO} target="_blank" rel="noreferrer"><Icon name="external"/>GitHub</a></nav></header>
+      <header className="topbar"><a className="brand" href="#top" translate="no"><img className="brand-mark" src={brandIcon} width="44" height="44" alt=""/>NextRead</a><nav aria-label="網站操作"><a className="secondary" href={LOCAL_GUIDE} target="_blank" rel="noreferrer">本機版安裝指引 <Icon name="external"/></a><Button onClick={()=>setDark(!dark)} aria-label={dark ? '切換淺色模式' : '切換深色模式'}><Icon name={dark ? 'sun' : 'moon'}/><span>{dark ? '淺色' : '深色'}</span></Button><a className="secondary" href={REPO} target="_blank" rel="noreferrer"><Icon name="external"/>GitHub</a></nav></header>
       <main id="top">
         <div className="workspace-heading"><div><span className="eyebrow">RESEARCH / NEXTREAD</span><p>文獻探索</p></div><span className="workspace-limit"><strong>300</strong> 每次最多參考文獻數</span></div>
-        <section className="intro"><div className="intro-copy"><span className="eyebrow accent">FOLLOW THE REFERENCES</span><h1>從一篇論文，<br/>找到下一篇。</h1><p>把參考文獻整理成有依據的閱讀順序。<br className="desktop-break"/>看見研究之間的關係，決定下一步讀什麼。</p><a className="intro-link" href="#analyze">開始探索文獻 <Icon name="arrow"/></a><div className="hero-notes"><span><Icon name="shield"/>PDF 留在瀏覽器</span><span><Icon name="settings"/>自備個人 Key</span></div></div><ReadingIllustration/></section>
+        <section className="intro"><div className="intro-copy"><span className="eyebrow accent">FOLLOW THE REFERENCES</span><h1>從參考資料，<br/>找出推薦文獻。</h1><p>把參考文獻整理成有依據的閱讀順序。<br className="desktop-break"/>看見研究之間的關係，決定下一步讀什麼。</p><a className="intro-link" href="#analyze">開始探索文獻 <Icon name="arrow"/></a><div className="hero-notes"><span><Icon name="shield"/>PDF 留在瀏覽器</span><span><Icon name="settings"/>自備個人 Key</span></div></div><ReadingIllustration/></section>
         <form id="analyze" onSubmit={submit}>
           <fieldset disabled={busy || loadingSjr} className="workspace"><legend className="sr-only">論文與資料服務設定</legend>
             <section className="panel paper-input"><div className="panel-heading"><div><span className="eyebrow">PAPER INPUT</span><h2>從你的論文開始</h2></div><Icon name="file"/></div><p className="panel-description">輸入一篇論文，探索它所引用的研究。</p>
@@ -167,8 +169,8 @@ export default function App() {
             </section>
             <aside className="evidence-notes" id="method"><div className="evidence-heading"><span className="eyebrow">READING SIGNALS</span><h2>六種線索，<br/>一起衡量閱讀順序。</h2><p>不只看引用次數，也看文獻與你的研究有多相關。</p></div><dl>{DIMENSIONS.map(([,label,weight])=><div key={label}><dt>{label}</dt><dd>{weight}<span>%</span></dd></div>)}</dl><p className="evidence-footnote">缺少資料的維度不計分。請同時參考「證據涵蓋率」，判斷推薦依據是否充足。</p><a href={`${REPO}#scoring-methodology`} target="_blank" rel="noreferrer">了解計分方式 <Icon name="external"/></a></aside>
             <details ref={servicesPanel} className="panel services" id="services"><summary><span className="summary-title"><Icon name="settings"/><span>資料服務與 API Key<small>Crossref · OpenAlex · Semantic Scholar</small></span></span><span className="summary-hint">個人設定</span></summary><div className="services-body"><div className="service-grid">
-              <div className="service"><label className="check"><input name="crossref" type="checkbox" checked={enabled.crossref} onChange={e=>{setEnabled({...enabled,crossref:e.target.checked});clearFeedback();}}/><strong>Crossref</strong><span>書目辨識</span></label><p className="small">不需 Key。此選項控制逐筆辨識；DOI／標題搜尋仍會使用 Crossref。</p><span className="service-note">出版者提交的參考文獻清單</span></div>
-              {[['openalex','OpenAlex','學術指標與引用網路','https://openalex.org/settings/api'],['semantic','Semantic Scholar','語意相似度與引用影響力','https://www.semanticscholar.org/product/api#api-key']].map(([service,label,description,help])=><div className="service" key={service}><label className="check"><input name={service} type="checkbox" checked={enabled[service]} onChange={e=>{setEnabled({...enabled,[service]:e.target.checked});clearFeedback();}}/><strong>{label}</strong></label><p className="small">{description}</p><KeyInput service={service} label={label} value={keys[service]} help={help} onChange={value=>{setKeys({...keys,[service]:value});clearFeedback();}}/></div>)}
+              <div className="service"><label className="check"><input name="crossref" type="checkbox" checked={enabled.crossref} onChange={e=>{setEnabled({...enabled,crossref:e.target.checked});clearFeedback();}}/><strong>Crossref</strong></label><p className="small">參考文獻辨識</p></div>
+              {[['openalex','OpenAlex','學術指標與引用網路','https://openalex.org/settings/api'],['semantic','Semantic Scholar','語意相似度與引用影響力','https://www.semanticscholar.org/product/api#api-key']].map(([service,label,description,help])=><div className="service" key={service}><label className="check"><input name={service} type="checkbox" checked={enabled[service]} onChange={e=>{setEnabled({...enabled,[service]:e.target.checked});clearFeedback();}}/><strong>{label}</strong></label><p className="small">{description}</p><KeyInput service={service} label={label} value={keys[service]} help={help} disabled={!enabled[service]} onChange={value=>{setKeys({...keys,[service]:value});clearFeedback();}}/></div>)}
               </div><div className="key-policy"><p><Icon name="shield"/>Key 只留在目前頁面記憶體。不寫入 GitHub、網址或匯出檔，重新整理即清除。可先嘗試公開額度，若遇到授權或額度限制，請填入自己的 Key。</p><button type="button" className="text-button" onClick={()=>setKeys({openalex:'',semantic:''})} disabled={!keys.openalex && !keys.semantic}>清除所有 Key</button></div></div></details>
             <details className="panel additional"><summary><span className="summary-title"><Icon name="book"/><span>SJR 期刊資料<small>SCImago Journal Rank</small></span></span><span className="summary-hint">選填</span></summary><div className="additional-body"><label htmlFor="sjr">SCImago CSV（檔名保留年份）</label><input ref={sjrInput} id="sjr" name="sjr" type="file" accept=".csv,text/csv" onChange={e=>loadSjr(e.target.files[0])}/>{sjr && <p className="success">已載入 SJR {sjr.year} · {sjr.byTitle.size.toLocaleString()} 本期刊 <button className="text-button" type="button" onClick={()=>{setSjr(null);sjrInput.current.value='';clearFeedback();}}>移除</button></p>}<a href="https://www.scimagojr.com/journalrank.php" target="_blank" rel="noreferrer">前往 SCImago 下載 ↗</a></div></details>
           </fieldset>
