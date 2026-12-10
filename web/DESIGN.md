@@ -1,26 +1,26 @@
 ---
 name: NextRead 研究閱讀工作區
-description: 延續 PX Route Workspace 的深綠、暖白與編輯式工作區。
+description: 本機版配色的單頁研究工作區。
 colors:
   light:
-    canvas: "#edf1ed"
-    surface: "#fffef9"
-    ink: "#182d23"
-    muted: "#5e6f65"
-    accent: "#32664e"
-    accent-soft: "#e2ede5"
-    coral: "#ae4a32"
-    border: "#d7dfd6"
-    control-border: "#87988c"
+    canvas: "#ffffff"
+    surface: "#ffffff"
+    ink: "#31333f"
+    muted: "#626773"
+    accent: "#b8323d"
+    accent-soft: "#f0f2f6"
+    coral: "#b8323d"
+    border: "#dfe1e6"
+    control-border: "#8c919c"
   dark:
-    canvas: "#131b17"
-    surface: "#1d2821"
-    ink: "#f1f2e9"
-    muted: "#b0bfb2"
-    accent: "#a2d1b5"
-    accent-soft: "#2b4435"
-  sidebar: "#10231b"
-  on-dark: "#f5f7ed"
+    canvas: "#0e1117"
+    surface: "#161b22"
+    ink: "#fafafa"
+    muted: "#b5bac5"
+    accent: "#ff8c93"
+    accent-soft: "#262730"
+  primary: "#ff4b4b"
+  brand: "#2563eb"
 typography:
   body:
     fontFamily: Segoe UI, Noto Sans TC, Microsoft JhengHei, system-ui, sans-serif
@@ -51,13 +51,11 @@ motion:
 
 ## 設計方向
 
-主要參考使用者的 [PX Route Workspace](https://eyeyesight.github.io/GoogleMaps_RouteOptimization_PX/)，以及指定的 UI Design Reference Directory 流程。使用深綠側欄、暖白紙面、鼠尾草綠背景、少量陶土色標籤與清楚的工作流程。這是一個研究工具；主要任務是輸入論文、檢查證據、取得閱讀清單。
-
-UI UX Pro Max 的初始方向提供網格、字級層次、節制裝飾及可及性要求。配色與側欄結構以使用者作品為準，未採用工具建議的通用海軍藍方案。
+參考使用者的 [PX Route Workspace](https://eyeyesight.github.io/GoogleMaps_RouteOptimization_PX/) 與指定的 UI Design Reference Directory 流程，保留字級層次、留白與可組合元件。依最新要求改用原本 Streamlit 本機版的白底、灰色表面與紅色重點，沿用 NextRead 藍色識別；單頁網站不設側欄或分頁切換。主要任務是輸入論文、檢查證據、取得閱讀清單。
 
 ## 色彩
 
-`src/styles.css` 的語意變數對應以上值。深淺色分別指定文字、表面、表單邊界與焦點顏色；不得直接反轉整頁顏色。資料服務、警告及推薦依據均使用文字說明，不單靠顏色。
+`src/styles.css` 的語意變數對應以上值。紅色小字採較深的 #b8323d，紅色主要按鈕採深色文字，維持可讀對比。深淺色分別指定文字、表面、表單邊界與焦點顏色；不得直接反轉整頁顏色。資料服務、警告及推薦依據均使用文字說明，不單靠顏色。
 
 ## 字體
 
@@ -65,9 +63,9 @@ UI UX Pro Max 的初始方向提供網格、字級層次、節制裝飾及可及
 
 ## 版面
 
-桌面採 224px 側欄與可縮放內容欄。960px 以下改為上方導覽；720px 以下表單與說明成為單欄。保持 DOM 與閱讀順序一致；長表格在獨立區域水平捲動，整頁不得溢位。閱讀清單每頁 25 筆，匯出仍包含完整資料。
+桌面採置中的單頁內容區，上方操作列放置本機版安裝指引、主題切換與 GitHub。720px 以下表單與說明成為單欄，480px 以下操作列分行。保持 DOM 與閱讀順序一致；長表格在獨立區域水平捲動，整頁不得溢位。閱讀清單每頁 25 筆，匯出仍包含完整資料。
 
-首頁圖示解釋實際處理流程，明確標註為示意，不使用虛構文獻、分數或成功狀態。API Key 與 SJR 採漸進揭露；側欄連結會展開資料服務。
+首頁圖示解釋實際處理流程，明確標註為示意，不使用虛構文獻、分數或成功狀態。API Key 與 SJR 採漸進揭露；移除重複的三步驟深色區塊與工作階段說明。
 
 ## 層次與形狀
 
@@ -83,6 +81,6 @@ UI UX Pro Max 的初始方向提供網格、字級層次、節制裝飾及可及
 
 ## 內容與檢查
 
-繁體中文直接說明用途與下一步。保留 API Key 僅留在記憶體、PDF 不上傳、API 額度與解析限制的資訊。
+繁體中文直接說明用途與下一步。保留 API Key 僅留在記憶體、PDF 不上傳、API 額度與解析限制的必要資訊。已完成的分析結果以明確欄位清單寫入目前分頁的 sessionStorage；Key、PDF／SJR 檔案與表單不寫入。重新整理恢復結果，「清除結果」移除暫存；儲存失敗時提示下載。
 
 依 [Emil 的介面建議](https://github.com/emilkowalski/skills/blob/main/ui-cheatsheet.md) 檢查字級、數值及短動效；使用 [Impeccable](https://github.com/pbakaus/impeccable) 原始碼檢查，並以 Web Design Guidelines 檢查標籤、鍵盤焦點、長文字、分頁、深色控制項與響應式版面。這些檢查不等同正式 WCAG 認證。

@@ -23,7 +23,8 @@
 - Key 不寫入 GitHub、建置環境變數、網址、Cookie、localStorage、sessionStorage、IndexedDB、匯出檔或程式日誌；重新整理會清除。瀏覽器與其外掛仍能看到使用者自己輸入的內容。
 - OpenAlex 使用 `Authorization: Bearer`，Semantic Scholar 使用 `x-api-key`。兩者只傳至各自固定的 API 網域；不接受自訂 API URL，不跟隨 API 轉址。Crossref 請求不帶這些 Key。
 - PDF 與 SJR CSV 在瀏覽器處理，不上傳。DOI、標題、抽出的書目資訊會傳給已啟用的資料服務；Crossref 原始論文查詢不受逐筆辨識選項控制。
-- 結果與 API 回應僅在記憶體中。使用者可先下載結果，重新整理會清除 Key、檔案選擇與結果。
+- 完成的分析結果暫存在目前分頁的 sessionStorage，重新整理後會恢復；Key、PDF／SJR 檔案選擇與原始 API 快取會清除。只保存書目、分數、來源狀態與結果統計，不保存表單、Key 或檔案內容。
+- 「清除結果」可移除畫面與暫存清單。下一次分析成功時取代舊結果；修改輸入、分析失敗或取消均保留上次完成的清單。一般關閉分頁後暫存結束，但瀏覽器的還原分頁功能可能一併還原 sessionStorage。若瀏覽器禁止儲存或容量不足，會提示先下載結果。
 - 沒有分析追蹤或第三方 CDN 腳本。正式建置加入雜湊 CSP 與腳本完整性檢查；API 外連限於三個服務網域。GitHub Pages 無法由此 repo 自訂 HTTP 回應標頭，因此無法提供需要回應標頭的 `frame-ancestors` 等政策；目前未啟用 Trusted Types，以保留 PDF.js Worker 相容性。
 
 ## 功能範圍與差異
@@ -38,7 +39,7 @@ Semantic Scholar 網頁版使用逐筆 GET，避免批次 POST 的瀏覽器 CORS
 
 ## 開發與測試
 
-網頁視覺規範見 [`web/DESIGN.md`](../web/DESIGN.md)。介面延續 PX Route Workspace 的深綠與暖白風格，支援手機版、深淺色切換、可展開的資料服務設定，以及每頁 25 筆的文獻清單；匯出仍包含全部結果。主題只影響目前頁面，不另存 API Key。
+網頁視覺規範見 [`web/DESIGN.md`](../web/DESIGN.md)。介面採本機版的白底、灰色表面與紅色操作重點，單頁版面不設側欄；本機版安裝指引位於上方操作列，支援手機版、深淺色切換、可展開的資料服務設定，以及每頁 25 筆的文獻清單；匯出仍包含全部結果。主題只影響目前頁面，不另存 API Key。
 
 PDF 使用 PDF.js 的相容版本，避免依賴尚未普遍支援的陣列編碼 API。解析器與 Worker 都只在選擇 PDF 時載入。`web/tests/pdf.test.js` 使用專門製作的虛構 PDF 驗證實際文字抽取、編號書目切分、檔案限制與取消。
 
@@ -75,7 +76,7 @@ npm run preview
 2. `.github/workflows/pages.yml` 在 PR 執行測試與建置，只有 main 推送或手動執行才發布。
 3. 工作流程先執行 Python 測試、計分基準檢查、網頁測試與正式建置，再發布 **僅 `web/dist/`**。
 4. 部署不需要任何學術 API Key 或 GitHub repository secret。請勿將本機 `.env`、PDF、SJR CSV、資料庫或 `local-only/` 加入 artifact。
-5. 發布後，以實際網站核對搜尋、取消、PDF、Key 清除與匯出。API 的 CORS／額度可能改變，應保留清楚的失敗提示。
+5. 發布後，以實際網站核對搜尋、取消、PDF、重新整理保留結果／清除 Key 與檔案選擇，以及匯出。API 的 CORS／額度可能改變，應保留清楚的失敗提示。
 
 ## 查證紀錄
 

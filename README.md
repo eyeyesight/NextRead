@@ -9,7 +9,7 @@ NextRead 在同一個 repository 提供兩種使用方式：
 | **[網頁版](https://eyeyesight.github.io/NextRead/)** | DOI／標題查詢、基本 PDF 文字解析、閱讀排序與匯出 | 直接開網址，免登入、免安裝；自行輸入個人 API Key |
 | **GROBID 本機版** | 希望從 PDF 盡量抽取完整參考文獻，處理較複雜的排版 | 安裝 Python、專案套件與 Docker；執行 GROBID 容器及本機介面 |
 
-網頁版採 React＋GitHub Pages，沒有分析伺服器。PDF 與自行載入的 SJR CSV 留在瀏覽器；書目查詢直接傳給資料服務。API Key 只保存在目前頁面的記憶體，不寫入 GitHub、網址、瀏覽器儲存空間或匯出檔，重新整理後須重填。外部 API 仍有授權與額度限制。版本差異與發布方式見 [網頁版說明](docs/online-deployment.md)。
+網頁版採 React＋GitHub Pages，沒有分析伺服器。PDF 與自行載入的 SJR CSV 留在瀏覽器；書目查詢直接傳給資料服務。API Key 只保存在目前頁面的記憶體，不寫入 GitHub、網址、瀏覽器儲存空間或匯出檔，重新整理後須重填。完成的分析結果會在目前分頁暫存，重新整理後仍可查看；PDF 與 SJR 檔案須重新選擇。外部 API 仍有授權與額度限制。版本差異與發布方式見 [網頁版說明](docs/online-deployment.md)。
 
 輸入論文 DOI 或標題後，NextRead 會從 Crossref 取得出版者提交的參考文獻清單，補上學術指標，並建議閱讀順序。也可以選擇 PDF，抽取參考文獻或局部比對清單。**一般使用從網頁版開始，只有使用 GROBID 才需要 Docker。** 基本解析與 GROBID 的結果都須與原文核對。本機版保留原有的免 GROBID 流程。
 
